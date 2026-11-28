@@ -5,6 +5,7 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from annotation_anchors import mark_blocks, page_attribute
+from build import render_markdown
 
 
 def anchors(markup, **options):
@@ -35,3 +36,24 @@ class AnnotationAnchors(unittest.TestCase):
         path = PurePosixPath('chapters/numbers/add.md')
         self.assertIn('"adult/chapters/numbers/add"', page_attribute(path, True))
         self.assertIn('"kids/chapters/numbers/add"', page_attribute(path, False))
+
+    def test_markdown_rewrite_pins_existing_thread_to_one_paragraph(self):
+        old = 'n-187db1fc1ae007c7'
+        marker = '<!-- note-anchor: ' + old + ' -->'
+        baseline = anchors(render_markdown('开头。\n\n新段里比较 $0$ 与 $S(0)$。\n\n后文。'))
+        rendered = render_markdown('开头。\n\n新段里比较 $0$ 与 $S(0)$。' + marker + '\n\n后文。')
+        self.assertIn(marker + '</p>', rendered)
+        self.assertEqual(anchors(rendered), [baseline[0], old, baseline[2]])
+        self.assertNotEqual(baseline[1], old)
+
+    def test_misplaced_or_conflicting_markers_fail_the_review_build(self):
+        default = anchors('<p>原文。</p>')[0]
+        marker = '<!-- note-anchor: ' + default + ' -->'
+        for html in ('<p>原文。</p><p>改写。' + marker + '</p>',
+                     '<p>改写。' + marker + '</p><p>原文。</p>',
+                     '<p>改写。' + marker + marker + '</p>',
+                     '<p>改写。' + marker + '还有正文。</p>',
+                     '<p>' + marker + '</p>', '<p>正文。</p>\n' + marker,
+                     '<p>正文。<!-- note-anchor: broken --></p>'):
+            with self.subTest(html=html), self.assertRaises(ValueError):
+                mark_blocks(html)

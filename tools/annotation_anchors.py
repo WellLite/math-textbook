@@ -19,6 +19,8 @@ class ReviewBlocks(HTMLParser):
         self.block = None
         self.repeats = Counter()
         self.insertions = []
+        self.used_anchors = set()
+        self.pinned = None
 
     def source_position(self):
         line, column = self.getpos()
@@ -34,6 +36,19 @@ class ReviewBlocks(HTMLParser):
         if tag in {'p', 'li', 'pre', 'figure'} or (tag == 'div' and
                 {'equation-block', 'table-scroll'}.intersection(classes)):
             self.block = self.depth, tag, self.source_position(), len(self.get_starttag_text())
+
+    def handle_comment(self, data):
+        marker = data.strip()
+        if not marker.startswith('note-anchor:'):
+            return
+        anchor = marker.split(':', 1)[1].strip()
+        if not re.fullmatch(r'n-[0-9a-f]{16}(?:-(?:[2-9]|[1-9][0-9]+))?', anchor):
+            raise ValueError(f'批注锚点格式无效：{anchor}')
+        if not self.block or self.block[:2] != (self.depth, 'p') or self.pinned:
+            raise ValueError('请在对应正文段落末尾同行写入一个 note-anchor 注释')
+        # Pandoc keeps a same-line Markdown comment inside its paragraph.
+        end = self.html.index('-->', self.source_position()) + 3
+        self.pinned = anchor, end
 
     def handle_endtag(self, tag):
         if tag in self.void:
@@ -52,12 +67,19 @@ class ReviewBlocks(HTMLParser):
             body = re.sub(r'<math\b[^>]*>.*?<annotation encoding="application/x-tex">(.*?)</annotation>.*?</math>',
                           r'\1', body, flags=re.S)
             text = ' '.join(unescape(re.sub(r'<[^>]+>', '', body)).split())
+            if self.pinned and (not text or self.html[self.pinned[1]:self.source_position()].strip()):
+                raise ValueError('note-anchor 注释应紧接在非空段落的末尾')
             if text:
                 digest = sha256((kind + '\n' + text).encode()).hexdigest()[:16]
                 self.repeats[digest] += 1
                 suffix = '' if self.repeats[digest] == 1 else '-' + str(self.repeats[digest])
-                self.insertions.append((start + opening - 1, f' data-note-anchor="n-{digest}{suffix}"'))
+                anchor = self.pinned[0] if self.pinned else f'n-{digest}{suffix}'
+                if anchor in self.used_anchors:
+                    raise ValueError(f'同一页不能有两段使用相同的批注锚点：{anchor}')
+                self.used_anchors.add(anchor)
+                self.insertions.append((start + opening - 1, f' data-note-anchor="{anchor}"'))
             self.block = None
+            self.pinned = None
         self.depth -= 1
 
 
