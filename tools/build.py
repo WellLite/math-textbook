@@ -21,7 +21,11 @@ from annotation_anchors import mark_blocks, page_attribute
 ROOT = Path(__file__).resolve().parents[1]
 SITE_FILES = ('index.html', 'app.js', 'style.css', 'chapter.css', 'ocean.css',
               'ocean-layout.js', 'learning-view.css', 'learning-view.js', 'learning-graph.js', 'reader.js',
-              'chapter-outline.js', 'outline-graph.css', 'math-figures.js')
+              'chapter-outline.js', 'outline-graph.css', 'math-figures.js', 'natural-axis.js', 'natural-axis.css')
+SLIDER_FIGURES = {'matrix-composition': 'matrix-composition', 'cyclic-angles': 'cyclic-angles',
+                 'successor-walk': 'successor-walk', 'vector-addition': 'vector-addition',
+                 'quantifier-balls': 'quantifiers', 'quantifier-roots': 'quantifiers'}
+FIGURE_IDS = {**SLIDER_FIGURES, 'natural-axis': 'natural-axis'}
 REVIEW_FILES = ('annotations.css', 'annotations.js')
 REVIEW_SERVICE = ('_worker.js', '_routes.json')
 RELATIONS = {'prerequisite', 'perspective', 'route'}
@@ -138,7 +142,12 @@ def page(title, body, root, directory=False, outline='', pending=False, feedback
         outline_assets = (f'<link rel="stylesheet" href="{root}outline-graph.css">'
                           f'<script src="{root}learning-graph.js" defer></script><script src="{root}chapter-outline.js" defer></script>')
         main = f'<div class="reading-layout">{outline}{main}</div>'
-    diagrams = f'<script src="{root}math-figures.js" defer></script>' if 'id="demo-' in body else ''
+    diagrams = ''
+    if any(f'id="demo-{name}"' in body for name in SLIDER_FIGURES.values()):
+        diagrams = f'<script src="{root}math-figures.js" defer></script>'
+    if 'id="demo-natural-axis"' in body:
+        diagrams += (f'<link rel="stylesheet" href="{root}natural-axis.css">'
+                     f'<script src="{root}natural-axis.js" defer></script>')
     review_assets = ''
     connect = ''
     if ' data-note-page="' in body:
@@ -380,9 +389,7 @@ def build_edition(stage, review_pr, adult):
         title = first[2:].strip()
         titles[source] = title
         markup = render_markdown(text)
-        for figure in ('matrix-composition', 'cyclic-angles', 'successor-walk', 'vector-addition',
-                       'quantifier-balls', 'quantifier-roots'):
-            anchor = 'quantifiers' if figure.startswith('quantifier-') else figure
+        for figure, anchor in FIGURE_IDS.items():
             markup = re.sub(r'<figure>(?=\s*<img src="[^"]*/' + figure + r'\.svg")',
                             f'<figure id="demo-{anchor}">', markup)
         articles[source] = mark_blocks(markup) if review_pr else markup
