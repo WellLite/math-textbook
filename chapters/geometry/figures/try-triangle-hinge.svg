@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="211" viewBox="0 0 360 211" role="img" aria-labelledby="title desc">
+  <title id="title">两杆长 5 和 3，夹角可变</title>
+  <desc id="desc">虚线样板夹角 60°。两杆夹角调成 60° 时它们重合；改为 90° 时第三边从约 4.36 增到约 5.83。</desc>
+  <rect width="360" height="211" rx="8" fill="#f8faf7"/>
+  <g font-family="system-ui,sans-serif">
+    <line x1="59" y1="81" x2="84.5" y2="36.8327" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="84.5" y1="36.8327" x2="144" y2="81" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="59" y1="81" x2="144" y2="81" stroke="#29483e" stroke-width="3"/>
+    <line x1="59" y1="81" x2="84.5" y2="36.8327" stroke="#176956" stroke-width="3"/>
+    <line x1="84.5" y1="36.8327" x2="144" y2="81" stroke="#9a492f" stroke-width="2.4"/>
+    <circle cx="84.5" cy="36.8327" r="3" fill="#176956"/>
+    <circle cx="59" cy="81" r="3" fill="#29483e"/>
+    <circle cx="144" cy="81" r="3" fill="#29483e"/>
+    <text x="53" y="96" fill="#29483e" text-anchor="start" font-size="13">A</text>
+    <text x="146" y="96" fill="#29483e" text-anchor="start" font-size="13">B</text>
+    <text x="84.5" y="30.8327" fill="#176956" text-anchor="middle" font-size="13">C</text>
+    <text x="179" y="56" fill="#29483e" text-anchor="start" font-size="16">夹角 60°</text>
+    <text x="179" y="82" fill="#9a492f" text-anchor="start" font-size="16">第三边约 4.36</text>
+    <line x1="59" y1="183" x2="84.5" y2="138.833" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="84.5" y1="138.833" x2="144" y2="183" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="59" y1="183" x2="144" y2="183" stroke="#29483e" stroke-width="3"/>
+    <line x1="59" y1="183" x2="59" y2="132" stroke="#176956" stroke-width="3"/>
+    <line x1="59" y1="132" x2="144" y2="183" stroke="#9a492f" stroke-width="2.4"/>
+    <circle cx="59" cy="132" r="3" fill="#176956"/>
+    <circle cx="59" cy="183" r="3" fill="#29483e"/>
+    <circle cx="144" cy="183" r="3" fill="#29483e"/>
+    <text x="53" y="198" fill="#29483e" text-anchor="start" font-size="13">A</text>
+    <text x="146" y="198" fill="#29483e" text-anchor="start" font-size="13">B</text>
+    <text x="59" y="126" fill="#176956" text-anchor="middle" font-size="13">C</text>
+    <text x="179" y="158" fill="#29483e" text-anchor="start" font-size="16">夹角 90°</text>
+    <text x="179" y="184" fill="#9a492f" text-anchor="start" font-size="16">第三边约 5.83</text>
+  </g>
+</svg>

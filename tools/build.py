@@ -19,9 +19,11 @@ from annotation_anchors import mark_blocks, page_attribute
 
 
 ROOT = Path(__file__).resolve().parents[1]
+TRIAL_CHAPTERS = ('numbers', 'language', 'geometry')
 SITE_FILES = ('index.html', 'app.js', 'style.css', 'chapter.css', 'ocean.css',
               'ocean-layout.js', 'learning-view.css', 'learning-view.js', 'learning-graph.js', 'reader.js',
-              'chapter-outline.js', 'outline-graph.css', 'math-figures.js', 'natural-axis.js', 'natural-axis.css')
+              'chapter-outline.js', 'outline-graph.css', 'math-figures.js', 'natural-axis.js', 'natural-axis.css',
+              'math-trials.js', 'math-trials.css', *(f'try-{name}.js' for name in TRIAL_CHAPTERS))
 SLIDER_FIGURES = {'matrix-composition': 'matrix-composition', 'cyclic-angles': 'cyclic-angles',
                  'successor-walk': 'successor-walk', 'vector-addition': 'vector-addition',
                  'quantifier-balls': 'quantifiers', 'quantifier-roots': 'quantifiers'}
@@ -121,15 +123,15 @@ def edition_source(path, adult):
     return alternative if adult and alternative.is_file() else ROOT / path
 
 
-def lesson_text(source, adult):
+def lesson_text(source, adult, published_path=None):
     manuscript = edition_source(source, adult)
     text = manuscript.read_text(encoding='utf-8')
-    if manuscript == ROOT / source:
+    if manuscript == ROOT / source and published_path is None:
         return text
     # An adult manuscript may link to a figure or lesson in the shared source
     # tree on GitHub. Both editions publish those paths under their own chapters/.
     shared_prefix = os.path.relpath(ROOT / 'chapters', manuscript.parent) + '/'
-    published_prefix = os.path.relpath(ROOT / 'chapters', (ROOT / source).parent) + '/'
+    published_prefix = os.path.relpath(ROOT / 'chapters', (ROOT / (published_path or source)).parent) + '/'
     return text.replace('](' + shared_prefix, '](' + published_prefix)
 
 
@@ -148,6 +150,11 @@ def page(title, body, root, directory=False, outline='', pending=False, feedback
     if 'id="demo-natural-axis"' in body:
         diagrams += (f'<link rel="stylesheet" href="{root}natural-axis.css">'
                      f'<script src="{root}natural-axis.js" defer></script>')
+    trial_scripts = [name for name in TRIAL_CHAPTERS if f'data-trial-chapter="{name}"' in body]
+    if trial_scripts:
+        diagrams += (f'<link rel="stylesheet" href="{root}math-trials.css">'
+                     f'<script src="{root}math-trials.js" defer></script>')
+        diagrams += ''.join(f'<script src="{root}try-{name}.js" defer></script>' for name in trial_scripts)
     review_assets = ''
     connect = ''
     if ' data-note-page="' in body:
@@ -294,11 +301,19 @@ def render_markdown(text, *, overview=False):
     ).stdout
 
 
+def mark_trial_figures(markup, chapter):
+    if chapter not in TRIAL_CHAPTERS:
+        return markup
+    pattern = r'<figure>(?=\s*<img src="[^"]*/(try-[a-z0-9-]+)\.svg")'
+    return re.sub(pattern, lambda m: f'<figure id="{m[1]}" data-trial-chapter="{chapter}">', markup)
+
+
 def write_overview(stage, world, paths, review_pr, adult):
-    source = edition_source(PurePosixPath('overviews', quote(world['id'], safe='') + '.md'), adult)
+    relative_source = PurePosixPath('overviews', quote(world['id'], safe='') + '.md')
+    source = edition_source(relative_source, adult)
     path = PurePosixPath(unquote(world['overviewPage']))
     nodes = {n['id']: n for n in world['nodes']}
-    text = source.read_text(encoding='utf-8')
+    text = lesson_text(relative_source, adult, published_path=path)
     intro, separator, glossary = text.partition('\n## 本章定义\n')
     if not intro.startswith('# ') or not separator or not glossary.strip():
         raise ValueError(f'{source.name} 需要章首导读和本章定义')
@@ -311,6 +326,7 @@ def write_overview(stage, world, paths, review_pr, adult):
 
     intro_html, glossary_html = (render_markdown(re.sub(r'\]\(topic:([^\s)]+)\)', topic_link, section), overview=True)
                                  for section in (intro, glossary))
+    intro_html = mark_trial_figures(intro_html, world['id'])
     note_page = ''
     if review_pr:
         note_page = page_attribute(path, adult)
@@ -392,6 +408,7 @@ def build_edition(stage, review_pr, adult):
         for figure, anchor in FIGURE_IDS.items():
             markup = re.sub(r'<figure>(?=\s*<img src="[^"]*/' + figure + r'\.svg")',
                             f'<figure id="demo-{anchor}">', markup)
+        markup = mark_trial_figures(markup, source.parent.name)
         articles[source] = mark_blocks(markup) if review_pr else markup
     for world_id, world in worlds.items():
         write_overview(stage, world, paths, review_pr, adult)

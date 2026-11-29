@@ -1,0 +1,25 @@
+figure[id^="try-"] {scroll-margin-top:calc(var(--chapter-header-height, 62px) + .8rem)}
+.math-demo.math-trial {max-width:35rem; padding:clamp(.65rem,2.5vw,1.15rem); color:#29483e}
+.trial-drawing {width:100%; height:auto; display:block; font:16px var(--reading-sans, system-ui, sans-serif); fill:currentColor; font-variant-numeric:tabular-nums}
+.trial-controls {display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .65rem; margin-top:.6rem; padding-top:.75rem; border-top:1px solid #c8d7cd}
+.trial-controls button {
+  min-height:42px; max-width:100%; padding:.35rem .7rem;
+  border:1px solid #9cb5a7; border-radius:5px; background:#fff; color:#20564b;
+  font:600 .9rem/1.4 var(--reading-sans,system-ui,sans-serif); cursor:pointer;
+}
+.trial-controls button:hover:enabled, .trial-controls button[aria-pressed="true"] {background:#e0ece3; border-color:#5a8272}
+.trial-controls button:disabled {opacity:.55; cursor:default}
+.trial-controls :is(button,input):focus-visible, .trial-drawing:focus-visible {outline:2px solid #176956; outline-offset:2px}
+.trial-controls .trial-range {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  width:100%; gap:0 .6rem; font:550 .9rem/1.45 var(--reading-sans,system-ui,sans-serif);
+}
+.trial-range input {grid-column:1 / -1; margin:0; height:34px; width:100%; min-width:0; accent-color:#176956; cursor:pointer}
+.trial-value {font-variant-numeric:tabular-nums; font-weight:650}
+.chapter article .trial-status {margin:.6rem 0 0; font:400 .9rem/1.55 var(--reading-sans,system-ui,sans-serif); color:#344d43; overflow-wrap:anywhere}
+.chapter article .trial-status:empty {display:none}
+@media (pointer:coarse) {
+  .trial-controls button, .trial-range input {min-height:44px}
+}
+#try-equal-distance .trial-drawing {-webkit-user-select:none; user-select:none}
+.trial-grid-hit {cursor:crosshair; touch-action:none}

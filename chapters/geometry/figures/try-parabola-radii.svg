@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="297" viewBox="0 0 360 297" role="img" aria-labelledby="title desc">
+  <title id="title">让圆与平行线共同寻找等距点</title>
+  <desc id="desc">焦点距固定直线 2 个单位。共同距离取 0.5、1、2，分别找到 0、1、2 个等距点。</desc>
+  <rect width="360" height="297" rx="8" fill="#f8faf7"/>
+  <g font-family="system-ui,sans-serif">
+    <line x1="59" y1="12" x2="59" y2="86" stroke="#29483e" stroke-width="2"/>
+    <line x1="50" y1="13" x2="50" y2="85" stroke="#91a99e" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="68" y1="13" x2="68" y2="85" stroke="#91a99e" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="95" cy="48" r="9" fill="none" stroke="#176956" stroke-width="2"/>
+    <circle cx="95" cy="48" r="3" fill="#29483e"/>
+    <text x="100" y="64" fill="#29483e" text-anchor="start" font-size="13">F</text>
+    <text x="171" y="44" fill="#29483e" text-anchor="start" font-size="16">共同距离取 0.5</text>
+    <text x="171" y="68" fill="#9a492f" text-anchor="start" font-size="16">0 个交点</text>
+    <line x1="59" y1="106" x2="59" y2="180" stroke="#29483e" stroke-width="2"/>
+    <line x1="41" y1="107" x2="41" y2="179" stroke="#91a99e" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="77" y1="107" x2="77" y2="179" stroke="#91a99e" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="95" cy="142" r="18" fill="none" stroke="#176956" stroke-width="2"/>
+    <circle cx="95" cy="142" r="3" fill="#29483e"/>
+    <text x="100" y="158" fill="#29483e" text-anchor="start" font-size="13">F</text>
+    <circle cx="77" cy="142" r="4" fill="#9a492f"/>
+    <text x="171" y="138" fill="#29483e" text-anchor="start" font-size="16">共同距离取 1</text>
+    <text x="171" y="162" fill="#9a492f" text-anchor="start" font-size="16">1 个交点</text>
+    <line x1="59" y1="209" x2="59" y2="283" stroke="#29483e" stroke-width="2"/>
+    <line x1="23" y1="210" x2="23" y2="282" stroke="#91a99e" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="95" y1="210" x2="95" y2="282" stroke="#91a99e" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="95" cy="245" r="36" fill="none" stroke="#176956" stroke-width="2"/>
+    <circle cx="95" cy="245" r="3" fill="#29483e"/>
+    <text x="100" y="261" fill="#29483e" text-anchor="start" font-size="13">F</text>
+    <circle cx="95" cy="209" r="4" fill="#9a492f"/>
+    <circle cx="95" cy="281" r="4" fill="#9a492f"/>
+    <text x="171" y="241" fill="#29483e" text-anchor="start" font-size="16">共同距离取 2</text>
+    <text x="171" y="265" fill="#9a492f" text-anchor="start" font-size="16">2 个交点</text>
+  </g>
+</svg>

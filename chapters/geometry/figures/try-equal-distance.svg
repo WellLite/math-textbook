@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180" role="img" aria-labelledby="title desc">
+  <title id="title">两个定点的等距点</title>
+  <desc id="desc">A、B 在同一水平线上。中点、它上方和下方的三个点到 A、B 都等距。沿水平方向移开后，两段距离不再相等。</desc>
+  <rect width="420" height="180" rx="8" fill="#f8faf7"/>
+  <g fill="none" stroke="#d9e4dc"><path d="M65 38h290M65 88h290M65 138h290M100 19v142m55-142v142m55-142v142m55-142v142m55-142v142"/></g>
+  <g fill="none" stroke-width="2"><path d="M155 88l55-50m-55 50 55 50" stroke="#176956"/><path d="M265 88l-55-50m55 50-55 50" stroke="#9a492f"/></g>
+  <g fill="#f8faf7" stroke="#36564d" stroke-width="2"><circle cx="210" cy="38" r="5"/><circle cx="210" cy="88" r="5"/><circle cx="210" cy="138" r="5"/></g>
+  <circle cx="155" cy="88" r="5" fill="#176956"/><circle cx="265" cy="88" r="5" fill="#9a492f"/>
+  <g fill="#29483e" font-size="17" font-family="system-ui,sans-serif"><text x="135" y="94">A</text><text x="277" y="94">B</text></g>
+</svg>
