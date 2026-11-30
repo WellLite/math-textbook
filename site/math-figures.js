@@ -62,6 +62,36 @@
     };
   }
   const demos = {
+    'basis-stretch': {
+      title: '换尺子时，箭头尖端在哪里？', control: '观察步骤', max: 4, step: 1, base: 4,
+      ticks: ['起点', '换基', '伸缩', '再伸缩', '读回'],
+      frame(i) {
+        const count = [1, 1, 2, 4, 4][i];
+        const newBasis = i > 0 && i < 4;
+        const at = (x, y) => [65 + 48*x, 240 - 44*y];
+        let marks = '';
+        for (let j = -6; j <= 7; j++) {
+          const slope = newBasis ? 1 : 0;
+          marks += line(at(j-slope,-1), at(j+6*slope,6), pale, 1);
+          marks += line(at(-2,j), at(8,j), pale, 1);
+        }
+        marks += arrow(at(0,0), at(1,0), ink);
+        marks += arrow(at(0,0), at(newBasis ? 1 : 0,1), ink);
+        marks += label(at(1,-.48), newBasis ? '平' : 'x');
+        marks += label(at(newBasis ? .68 : -.3,1.13), newBasis ? '斜' : 'y');
+        if (newBasis) {
+          marks += line(at(0,0), at(count,count), red, 2, true);
+          marks += line(at(count,count), at(count+1,count), red, 2, true);
+        }
+        marks += arrow(at(0,0), at(count+1,count),teal);
+        marks += dot(at(count+1,count),teal,4);
+        const status = ['标准坐标 (2, 1)。', '尖端未动。新读数是一斜、一平。',
+          '两斜、一平。尖端到了标准坐标 (3, 2)。',
+          '四斜、一平。尖端到了标准坐标 (5, 4)。',
+          '尖端未动。换回标准刻度读作 (5, 4)。'][i];
+        return {svg: picture(275, marks), status};
+      }
+    },
     'quantifier-balls': quantifierCheck('看过几颗球，就能回答两个问题？', [
       {name: '甲', result: '红球', matches: true},
       {name: '乙', result: '蓝球', matches: false},

@@ -24,7 +24,7 @@ SITE_FILES = ('index.html', 'app.js', 'style.css', 'chapter.css', 'ocean.css',
               'ocean-layout.js', 'learning-view.css', 'learning-view.js', 'learning-graph.js', 'reader.js',
               'chapter-outline.js', 'outline-graph.css', 'math-figures.js', 'natural-axis.js', 'natural-axis.css',
               'math-trials.js', 'math-trials.css', *(f'try-{name}.js' for name in TRIAL_CHAPTERS))
-SLIDER_FIGURES = {'matrix-composition': 'matrix-composition', 'cyclic-angles': 'cyclic-angles',
+SLIDER_FIGURES = {'basis-stretch': 'basis-stretch', 'matrix-composition': 'matrix-composition', 'cyclic-angles': 'cyclic-angles',
                  'successor-walk': 'successor-walk', 'vector-addition': 'vector-addition',
                  'quantifier-balls': 'quantifiers', 'quantifier-roots': 'quantifiers'}
 FIGURE_IDS = {**SLIDER_FIGURES, 'natural-axis': 'natural-axis'}
