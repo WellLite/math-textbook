@@ -394,3 +394,26 @@ window.MathTrials.mount('try-place-exchange', ui => {
   ui.button('从 99 开始', () => start(99));
   draw('');
 });
+
+window.MathTrials.mount('try-density', ui => {
+  function show(n) {
+    const left = 31, right = 39;
+    const x = value => 36 + (value - 0.25) * 1900;
+    const ticks = [];
+    const first = Math.floor(left * n / 100) + 1;
+    let hits = 0;
+    for (let k = Math.ceil(0.25 * n); k <= Math.floor(0.45 * n); k++) {
+      const pos = x(k / n);
+      const inside = left * n < 100 * k && 100 * k < right * n;
+      if (inside) hits++;
+      ticks.push('<path d="M'+pos+' 69v12" stroke="#536b61"/>');
+      if (inside) ticks.push('<circle cx="'+pos+'" cy="75" r="4.5" fill="#176956"/>');
+      if (k === first) ticks.push('<text x="'+pos+'" y="101" text-anchor="middle" fill="#254839">'+k+'/'+n+'</text>');
+    }
+    ui.draw('<rect x="150" y="25" width="152" height="67" fill="#e5efe8"/><path d="M150 25v67M302 25v67" stroke="#46745f" stroke-dasharray="3 3"/><path d="M36 75h380" stroke="#537766"/><g text-anchor="middle" fill="#234c3d"><text x="150" y="19">0.31</text><text x="302" y="19">0.39</text></g>'+ticks.join(''), '0 0 440 117');
+    const result = hits ? '有 '+hits+' 个刻度落在开区间内。' : '没有刻度落在开区间内。';
+    ui.status(result+' 左端右边的第一个刻度是 '+first+'/'+n+'。'+(n*8>100?'格宽 1/'+n+' 小于区间宽度 0.08，至少一个必能落入。':'格宽仍大于区间宽度，是否落入要看刻度的位置。'));
+  }
+  ui.range('把一个单位等分成几份', 5, 32, 10, show);
+  show(10);
+});

@@ -233,3 +233,31 @@ window.MathTrials.mount('try-equal-distance', ui => {
   });
   render();
 });
+
+window.MathTrials.mount('try-conic-axes', ui => {
+  const originX = 155, originY = 114, scale = 64;
+  function draw(angle) {
+    const t = angle * Math.PI / 180;
+    const sine = Math.sin(2 * t), cosine = Math.cos(2 * t);
+    function axis(dx, dy, radius, color) {
+      const px = originX + scale * radius * dx;
+      const py = originY - scale * radius * dy;
+      return '<path d="M' + (originX - 102 * dx) + ' ' + (originY + 102 * dy)
+        + 'l' + (204 * dx) + ' ' + (-204 * dy) + '" stroke="' + color
+        + '" stroke-width="1.5"/><circle cx="' + px + '" cy="' + py
+        + '" r="4" fill="' + color + '"/>';
+    }
+    const sRadius = 2 / Math.sqrt(3 + sine), tRadius = 2 / Math.sqrt(3 - sine);
+    ui.draw('<ellipse cx="155" cy="114" rx="' + scale * Math.SQRT2 + '" ry="' + scale
+      + '" transform="rotate(45 155 114)" fill="#dcefe7" stroke="#276854" stroke-width="2"/>'
+      + axis(Math.cos(t), Math.sin(t), sRadius, '#195e4a')
+      + axis(-Math.sin(t), Math.cos(t), tRadius, '#954b31')
+      + '<circle cx="155" cy="114" r="3" fill="#263e33"/>', '0 0 310 228');
+    const mixed = Math.abs(cosine) < 1e-10 ? 0 : 2 * cosine;
+    ui.status('转过 ' + angle + '°。两个正向半径分别为 ' + sRadius.toFixed(2)
+      + ' 和 ' + tRadius.toFixed(2) + '。新方程中交叉项 st 的系数为 '
+      + mixed.toFixed(2) + '。' + (mixed === 0 ? '两个方向正好沿椭圆的主轴。' : '椭圆的位置保持固定。'));
+  }
+  ui.range('坐标轴转角（度）', 0, 90, 0, draw, 5);
+  draw(0);
+});

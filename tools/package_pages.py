@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from build import MARKER, REVIEW_FILES, REVIEW_SERVICE, ROOT, SITE_FILES, topic_address
@@ -38,6 +38,15 @@ def collect(site):
         raise ValueError(f'构建目录与教材目录不符：{sorted(built ^ expected)[:6]}')
     rules = [f'/{source} {target} 301' for path, target in sorted(redirects.items())
              for source in (path.as_posix(), path.with_suffix('').as_posix())]
+    # A Pages 200 rewrite keeps the adult URL (including its resource base)
+    # but serves the same-origin shared file. Keep all HTML, maps, and any
+    # edition-specific assets as real files, including both sets of note anchors.
+    assets = figures | {Path(name) for name in site_files if Path(name).suffix in {'.css', '.js'}}
+    for path in sorted(assets):
+        adult = Path('adult') / path
+        if (site / adult).read_bytes() == (site / path).read_bytes():
+            files.remove(adult)
+            rules.append(f'/{quote(adult.as_posix())} /{quote(path.as_posix())} 200')
     if len(rules) > 2000 or len(files) + 1 > 1000:
         raise ValueError('文件或跳转数量超出 Pages 网页上传限制')
     return files, '\n'.join(rules) + '\n'
@@ -63,7 +72,9 @@ def main():
             os.replace(staging, args.zip)
         finally:
             staging.unlink(missing_ok=True)
-    print(f'{len(files)+1} 个公开文件（含旧书签的 {len(rules.splitlines())} 条跳转）')
+    redirects = sum(rule.endswith(' 301') for rule in rules.splitlines())
+    rewrites = sum(rule.endswith(' 200') for rule in rules.splitlines())
+    print(f'{len(files)+1} 个公开文件（{redirects} 条旧书签跳转，{rewrites} 条共用资源路径）')
 
 
 if __name__ == '__main__':

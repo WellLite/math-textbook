@@ -15,3 +15,5 @@
 还可以不预设反函数的求导公式。设 $x=E(u)$，$\Delta x=E(u+h)-x$，由于连续严格单调函数的逆连续，$h\to0$ 时 $\Delta x\to0$。于是
 $$\frac{E(u+h)-E(u)}h=\frac{1}{[L(x+\Delta x)-L(x)]/\Delta x}\longrightarrow \frac1{L'(x)}=x=E(u).$$
 所以 $E'=E$。这就是后面用[泰勒多项式](taylor.md)估算 $e^{0.1}$ 时反复求导仍得到原函数的来由。
+
+同一条[分部公式](integral-methods.md)怎样决定符号、收掉无穷远处的边界项，并把一个积分递推到另一个？可以从有限区间算起，再逐项检验哪些端点允许取极限。

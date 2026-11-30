@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="148" viewBox="0 0 440 148" role="img" aria-labelledby="title desc">
+<title id="title">分母改变时，同一个开区间里的刻度</title>
+<desc id="desc">放大显示 0.25 到 0.45 的数轴。阴影是 0.31 与 0.39 之间。十分之一的刻度没有落入；十六分之一的刻度有 5/16 与 6/16 落入。</desc>
+<rect x="150" y="22" width="152" height="109" fill="#e5efe8"/><g stroke="#46745f" stroke-dasharray="3 3"><path d="M150 22V132 M302 22V132"/></g>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#234c3d" text-anchor="middle"><text x="150" y="16">0.31</text><text x="302" y="16">0.39</text><text x="75" y="49">分母 10</text><text x="75" y="101">分母 16</text></g>
+<g stroke="#537766" fill="none"><path d="M36 56H416 M36 110H416"/><path d="M131 51V61 M321 51V61 M36 105V115 M155 105V115 M274 105V115 M392 105V115"/></g>
+<g font-family="system-ui,sans-serif" fill="#234c3d" text-anchor="middle" font-size="14"><text x="131" y="76">3/10</text><text x="321" y="76">4/10</text><text x="155" y="132">5/16</text><text x="274" y="132">6/16</text></g><g fill="#176956"><circle cx="155" cy="110" r="5"/><circle cx="274" cy="110" r="5"/></g></svg>
