@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="344" viewBox="0 0 400 344" role="img" aria-labelledby="title desc">
+  <title id="title">添一颗与换一盒怎样改变百、十、个位</title>
+  <desc id="desc">从 9 添一颗，总数变成 10；用十个一换一个十，总数仍为 10。从 99 添一颗，总数变成 100；先把十个一换一个十，再把十个十换一个百，两次换法都没有改变总数。</desc>
+  <rect width="400" height="344" rx="8" fill="#f8faf7"/>
+  <path d="M12 39H388 M12 158H388 M12 320H388 M151 8V320 M209 8V320 M258 8V320 M309 8V320" fill="none" stroke="#b5c7bd"/>
+  <g font-family="system-ui,sans-serif" fill="#29483e" font-size="17">
+    <g font-weight="600">
+      <text x="17" y="28">这一步</text>
+      <text x="181" y="28" text-anchor="middle">百</text>
+      <text x="233" y="28" text-anchor="middle">十</text>
+      <text x="283" y="28" text-anchor="middle">个</text>
+      <text x="349" y="28" text-anchor="middle">总数</text>
+    </g>
+    <g>
+      <text x="17" y="68">从九开始</text><text x="17" y="105">添一个一</text><text x="17" y="142">十个一换一个十</text>
+      <text x="17" y="190">从九十九开始</text><text x="17" y="226">添一个一</text><text x="17" y="262">十个一换一个十</text><text x="17" y="298">十个十换一个百</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="181" y="68">0</text><text x="233" y="68">0</text><text x="283" y="68">9</text><text x="349" y="68">9</text>
+      <text x="181" y="105">0</text><text x="233" y="105">0</text><text x="283" y="105" fill="#9a492f">10</text><text x="349" y="105" fill="#9a492f">10</text>
+      <text x="181" y="142">0</text><text x="233" y="142" fill="#176956">1</text><text x="283" y="142">0</text><text x="349" y="142">10</text>
+      <text x="181" y="190">0</text><text x="233" y="190">9</text><text x="283" y="190">9</text><text x="349" y="190">99</text>
+      <text x="181" y="226">0</text><text x="233" y="226">9</text><text x="283" y="226" fill="#9a492f">10</text><text x="349" y="226" fill="#9a492f">100</text>
+      <text x="181" y="262">0</text><text x="233" y="262" fill="#176956">10</text><text x="283" y="262">0</text><text x="349" y="262">100</text>
+      <text x="181" y="298" fill="#176956">1</text><text x="233" y="298">0</text><text x="283" y="298">0</text><text x="349" y="298">100</text>
+    </g>
+  </g>
+</svg>

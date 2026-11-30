@@ -45,6 +45,56 @@
     draw();
   });
 
+  trials.mount('try-subtract-gap', ui => {
+    let available = 7;
+    let requested = 4;
+    let paired = 0;
+
+    function row(count, y, isAvailable) {
+      let drawing = label(18, y + 5, isAvailable ? '已有' : '要取', 'start');
+      for (let i = 0; i < count; i++) {
+        const x = 92 + 34 * i;
+        if (i < paired) {
+          drawing += dot(x, y, 8, paper, guide) + line(x - 8, y + 8, x + 8, y - 8, ink);
+        } else {
+          drawing += dot(x, y, 8, isAvailable ? mint : paper, isAvailable ? green : rust);
+        }
+      }
+      return drawing;
+    }
+
+    function draw() {
+      let drawing = '';
+      for (let i = 0; i < paired; i++) {
+        const x = 92 + 34 * i;
+        drawing += line(x, 43, x, 86, guide);
+      }
+      drawing += row(available, 35, true) + row(requested, 94, false);
+      drawing += label(210, 138, `已划去 ${paired} 对`);
+      ui.draw(drawing, '0 0 420 154');
+
+      take.disabled = paired === Math.min(available, requested);
+      reset.disabled = paired === 0;
+      if (requested === 0) {
+        ui.status(`一个也不用取，原有的 ${available} 个都保留。0 + ${available} = ${available}。`);
+      } else if (paired === requested) {
+        const left = available - paired;
+        ui.status(`要取的 ${requested} 个都配到了，已有的一排还剩 ${left} 个。加回去检验：${requested} + ${left} = ${available}。`);
+      } else if (paired === available) {
+        ui.status(`已有的一排用完了，还有 ${requested - paired} 个圈没配到。${requested} 加上任何自然数都不能得到 ${available}。`);
+      } else {
+        ui.status(paired === 0 ? '按一次按钮，上下各划去一个。你预计哪一排会先用完？'
+          : `还有 ${available - paired} 个可取，${requested - paired} 个圈等着配。下一对该划在哪里？`);
+      }
+    }
+
+    ui.range('已有几个', 0, 9, available, value => { available = value; paired = 0; draw(); });
+    ui.range('要取几个', 0, 9, requested, value => { requested = value; paired = 0; draw(); });
+    const take = ui.button('划去一对', () => { paired++; draw(); });
+    const reset = ui.button('从头再配', () => { paired = 0; draw(); });
+    draw();
+  });
+
   trials.mount('try-array-transpose', ui => {
     let place = 7; // row-major index, starting at zero
     const cell = 28;
@@ -228,3 +278,119 @@
     draw();
   });
 })();
+
+window.MathTrials.mount('try-division-groups', ui => {
+    const green = '#176956', ink = '#29483e', rust = '#9a492f';
+    const guide = '#91a99e', pale = '#d3e7dc', warm = '#f3dfcc', paper = '#fffdf7';
+    let total = 12;
+    let divisor = 3;
+    let sharing = false;
+
+    const packButton = ui.button('固定每组个数', () => { sharing = false; draw(); });
+    const shareButton = ui.button('固定组数，平均分', () => { sharing = true; draw(); });
+    ui.range('总个数', 0, 18, total, value => { total = value; draw(); });
+    const divisorField = ui.range('每组的个数', 1, 6, divisor, value => { divisor = value; draw(); });
+    const divisorLabel = divisorField.closest('label').querySelector('span');
+
+    function label(x, y, message, color = ink, size = 16, anchor = 'start') {
+      return `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}" font-family="system-ui,sans-serif">${message}</text>`;
+    }
+
+    function draw() {
+      packButton.setAttribute('aria-pressed', String(!sharing));
+      shareButton.setAttribute('aria-pressed', String(sharing));
+      divisorLabel.textContent = sharing ? '平均分给几组' : '每组的个数';
+
+      const quotient = Math.floor(total / divisor);
+      const remainder = total % divisor;
+      const groups = sharing ? divisor : quotient;
+      const perGroup = sharing ? quotient : divisor;
+      const gap = 12;
+      const groupWidth = Math.max(34, 14 + perGroup * gap);
+      const perRow = Math.max(1, Math.floor(330 / (groupWidth + 7)));
+      const rows = Math.max(1, Math.ceil(groups / perRow));
+      const parts = [label(10, 24, sharing ? `平均分给 ${divisor} 组` : `每组装 ${divisor} 个`)];
+      for (let group = 0; group < groups; group++) {
+        const x = 10 + (group % perRow) * (groupWidth + 7);
+        const y = 37 + Math.floor(group / perRow) * 32;
+        parts.push(`<rect x="${x}" y="${y}" width="${groupWidth}" height="26" rx="5" fill="${paper}" stroke="${green}" stroke-width="1.5"/>`);
+        if (!perGroup) parts.push(label(x + groupWidth / 2, y + 18, '空', ink, 14, 'middle'));
+        for (let dot = 0; dot < perGroup; dot++) {
+          const cx = x + (groupWidth - (perGroup - 1) * gap) / 2 + dot * gap;
+          parts.push(`<circle cx="${cx}" cy="${y + 13}" r="4.4" fill="${pale}" stroke="${green}" stroke-width="1.5"/>`);
+        }
+      }
+      if (!groups) parts.push(label(10, 55, '还没有装满一组。', ink, 15));
+      const tray = 49 + rows * 32;
+      parts.push(label(10, tray + 5, `还余 ${remainder} 个`, rust));
+      for (let position = 0; position < divisor; position++) {
+        const full = position < remainder;
+        parts.push(`<circle cx="${115 + position * 20}" cy="${tray}" r="6.3" fill="${full ? warm : paper}" stroke="${full ? rust : guide}" stroke-width="1.5"${full ? '' : ' stroke-dasharray="3 2"'}/>`);
+      }
+      ui.draw(parts.join(''), `0 0 340 ${tray + 20}`);
+      const record = sharing ? `分给 ${divisor} 组，每组 ${quotient} 个` : `每组 ${divisor} 个，能装满 ${quotient} 组`;
+      const why = !remainder ? '恰好分完。' :
+        sharing ? `还差 ${divisor - remainder} 个才能再给每组分一个。` : `还差 ${divisor - remainder} 个才能再装满一组。`;
+      ui.status(`${record}，余 ${remainder} 个。${why} ${total} = ${perGroup} × ${groups} + ${remainder}。`);
+    }
+    draw();
+  });
+
+window.MathTrials.mount('try-place-exchange', ui => {
+  let hundreds = 0, tens = 0, ones = 9;
+  const ink = '#29483e', teal = '#176956', clay = '#9a492f';
+
+  function column(left, count, title, size) {
+    const center = left + 54;
+    let marks = `<text x="${center}" y="28" text-anchor="middle" fill="${ink}" font-size="19">${title}</text>`;
+    // Keep an exact count even when many loose pieces have been left unpacked.
+    const visible = Math.min(count, 10);
+    for (let i = 0; i < visible; i++) {
+      const x = left + 18 + (i % 5) * 18;
+      const y = 55 + Math.floor(i / 5) * 23;
+      if (size === 1) {
+        marks += `<circle cx="${x}" cy="${y}" r="5" fill="${clay}"/>`;
+      } else if (size === 10) {
+        marks += `<rect x="${x - 7}" y="${y - 5}" width="14" height="10" rx="2" fill="#d3e7dc" stroke="${teal}" stroke-width="1.5"/>`;
+      } else {
+        marks += `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="2" fill="#f3dfcc" stroke="${ink}" stroke-width="1.5"/>`
+          + `<path d="M${x-7} ${y}h14 M${x} ${y-7}v14" stroke="${ink}"/>`;
+      }
+    }
+    if (count > visible) {
+      marks += `<text x="${center}" y="104" text-anchor="middle" fill="${ink}" font-size="14">另有 ${count - visible}</text>`;
+    }
+    return marks + `<text x="${center}" y="131" text-anchor="middle" fill="${ink}" font-size="21">${count}</text>`;
+  }
+
+  function draw(explanation) {
+    const total = 100 * hundreds + 10 * tens + ones;
+    const grid = '<path d="M8 37H332 M116 7V139 M224 7V139 M8 140H332" fill="none" stroke="#b5c7bd"/>';
+    ui.draw(grid + column(8, hundreds, '百', 100) + column(116, tens, '十', 10) + column(224, ones, '个', 1)
+      + `<text x="170" y="169" text-anchor="middle" font-size="20" font-weight="600" fill="${ink}">总数 ${total}</text>`, '0 0 340 185');
+    packTen.disabled = ones < 10;
+    packHundred.disabled = tens < 10;
+    ui.status(`${explanation}现在有 ${hundreds} 个百、${tens} 个十、${ones} 个一，总数是 ${total}。`);
+  }
+
+  ui.button('添一个一', () => { ones++; draw('添了一颗。'); });
+  const packTen = ui.button('十个一换一个十', () => {
+    ones -= 10;
+    tens++;
+    draw('把十颗装成一盒。');
+  });
+  const packHundred = ui.button('十个十换一个百', () => {
+    tens -= 10;
+    hundreds++;
+    draw('把十盒装成一箱。');
+  });
+  function start(n) {
+    hundreds = 0;
+    tens = n === 99 ? 9 : 0;
+    ones = 9;
+    draw('');
+  }
+  ui.button('从 9 开始', () => start(9));
+  ui.button('从 99 开始', () => start(99));
+  draw('');
+});

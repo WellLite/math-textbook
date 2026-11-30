@@ -586,11 +586,43 @@
           "chapter": "chapters/numbers/natural.md"
         },
         {
+          "id": "place-value",
+          "label": "十进位与数位",
+          "level": 2,
+          "target": null,
+          "aliases": [
+            "十进制",
+            "位值",
+            "个位",
+            "十位",
+            "百位",
+            "占位零",
+            "进位"
+          ],
+          "description": "为什么同一个 2 在 20 和 102 里记下不同的数量？把十个相同的单位捆成一个大单位，用位置记住它的大小。",
+          "chapter": "chapters/numbers/place-value.md"
+        },
+        {
           "id": "add",
           "label": "加法",
           "level": 2,
           "target": null,
           "chapter": "chapters/numbers/add.md"
+        },
+        {
+          "id": "subtract",
+          "label": "减法",
+          "level": 3,
+          "target": null,
+          "aliases": [
+            "被减数",
+            "减数",
+            "差",
+            "缺加数",
+            "相差"
+          ],
+          "description": "从七件里取走四件，与从四件再添到七件，为什么都数出三？检查能否把剩下的量添回去。",
+          "chapter": "chapters/numbers/subtract.md"
         },
         {
           "id": "multiply",
@@ -600,49 +632,101 @@
           "chapter": "chapters/numbers/multiply.md"
         },
         {
+          "id": "divide",
+          "label": "除法",
+          "level": 4,
+          "target": null,
+          "aliases": [
+            "被除数",
+            "除数",
+            "商",
+            "余数",
+            "等分",
+            "包含除",
+            "整除",
+            "带余除法"
+          ],
+          "description": "总数已知，怎样找回每组多少或一共几组？从一组组还原乘法，发现准确的商以及余数的范围。",
+          "chapter": "chapters/numbers/divide.md"
+        },
+        {
           "id": "integer",
           "label": "整数",
-          "level": 3,
+          "level": 4,
           "target": null,
           "chapter": "chapters/numbers/integer.md"
         },
         {
+          "id": "written-arithmetic",
+          "label": "四则笔算与验算",
+          "level": 5,
+          "target": null,
+          "aliases": [
+            "竖式",
+            "借位",
+            "退位",
+            "长除法",
+            "笔算",
+            "四则运算",
+            "四则混合运算",
+            "运算顺序"
+          ],
+          "description": "把多位数拆成百、十和个，推得竖式。借位、错位的部分积和除法落下的下一位各自记录了什么？",
+          "chapter": "chapters/numbers/written-arithmetic.md"
+        },
+        {
           "id": "rational",
           "label": "有理数",
-          "level": 4,
+          "level": 5,
           "target": null,
           "chapter": "chapters/numbers/rational.md"
         },
         {
-          "id": "real",
-          "label": "实数",
-          "level": 5,
-          "target": null,
-          "chapter": "chapters/numbers/real.md"
-        },
-        {
-          "id": "complex",
-          "label": "复数",
+          "id": "decimal",
+          "label": "小数与分数",
           "level": 6,
           "target": null,
-          "description": "把实数直线上的数扩充为 a+bi，其中 i²=−1。加法按两个分量进行，乘法按分配律展开并用 i²=−1 化简。把 a、b 画作平面坐标后，乘以 i 会把 (a,b) 变成 (−b,a)，恰好转过一个直角。",
-          "chapter": "chapters/numbers/complex.md"
+          "aliases": [
+            "十进小数",
+            "有限小数",
+            "循环小数",
+            "小数点",
+            "百分数",
+            "百分比"
+          ],
+          "description": "把个位再十等分、百等分；沿着除法的余数继续拆分，找出小数在哪里终止，或者为什么开始循环。",
+          "chapter": "chapters/numbers/decimal.md"
         },
         {
           "id": "common-denominator",
           "label": "通分与分数加法",
-          "level": 5,
+          "level": 6,
           "description": "半张纸和三分之一张纸合起来有多大？把同样大的整张纸等分成六份，半张占三份，三分之一张占两份。统一计量的单位后，得到六分之五张。通分正是在选择共同的份额。",
           "target": null,
           "chapter": "chapters/numbers/common-denominator.md"
         },
         {
+          "id": "real",
+          "label": "实数",
+          "level": 7,
+          "target": null,
+          "chapter": "chapters/numbers/real.md"
+        },
+        {
           "id": "square-root",
           "label": "平方根与无理数",
-          "level": 6,
+          "level": 8,
           "description": "单位正方形的对角线 d 满足 d²＝2。若 d＝p/q 是既约正分数，p²＝2q² 迫使 p 为偶数，代回后又迫使 q 为偶数，与既约矛盾。在实数中，把这个正解写成 √2。",
           "target": null,
           "chapter": "chapters/numbers/square-root.md"
+        },
+        {
+          "id": "complex",
+          "label": "复数",
+          "level": 8,
+          "target": null,
+          "description": "把实数直线上的数扩充为 a+bi，其中 i²=−1。加法按两个分量进行，乘法按分配律展开并用 i²=−1 化简。把 a、b 画作平面坐标后，乘以 i 会把 (a,b) 变成 (−b,a)，恰好转过一个直角。",
+          "chapter": "chapters/numbers/complex.md"
         }
       ],
       "edges": [
@@ -666,20 +750,6 @@
           "kind": "route",
           "label": "重复相加",
           "why": "在自然数范围内用重复相加建立乘法，再证明分配等规律。"
-        },
-        {
-          "source": "add",
-          "target": "integer",
-          "kind": "route",
-          "label": "减法不能总完成",
-          "why": "保留已有加法规律，同时为减法引入负数与整数。"
-        },
-        {
-          "source": "multiply",
-          "target": "rational",
-          "kind": "route",
-          "label": "除法不能总完成",
-          "why": "通过比与分数扩充数系，明确分母非零和不同表示的等价。"
         },
         {
           "source": "integer",
@@ -722,6 +792,97 @@
           "kind": "route",
           "label": "在实数中寻找非负平方根",
           "why": "实数的完备性保证每个非负实数有唯一的非负平方根。"
+        },
+        {
+          "source": "natural",
+          "target": "place-value",
+          "kind": "route",
+          "label": "给数列写下有限的记号",
+          "why": "每数满十个相同单位就换成一个高位单位。"
+        },
+        {
+          "source": "add",
+          "target": "subtract",
+          "kind": "prerequisite",
+          "label": "反求缺少的加数",
+          "why": "取去的数加上留下的数应当还原总数，这个要求确定差。"
+        },
+        {
+          "source": "multiply",
+          "target": "divide",
+          "kind": "prerequisite",
+          "label": "由乘积找因数",
+          "why": "每组的数量乘组数等于总量；固定其中一个因数，才能解释商。"
+        },
+        {
+          "source": "subtract",
+          "target": "divide",
+          "kind": "route",
+          "label": "每取走一整组就记一次",
+          "why": "依次减去同样大的组，能取几次以及最后剩多少，分别给出商和余数。"
+        },
+        {
+          "source": "subtract",
+          "target": "integer",
+          "kind": "route",
+          "label": "给不够减的情形一个数",
+          "why": "自然数减法走到零便无法继续；记录增加和减少的净变化，可以保留原有的加法。"
+        },
+        {
+          "source": "multiply",
+          "target": "integer",
+          "kind": "prerequisite",
+          "label": "让乘法延伸到带符号的记录",
+          "why": "构造整数的乘积时，需要对自然数的乘积使用分配律。"
+        },
+        {
+          "source": "divide",
+          "target": "rational",
+          "kind": "route",
+          "label": "再问能否得到精确的商",
+          "why": "整数除法留下的不足一整组，能用把单位等分得到的量继续表示。"
+        },
+        {
+          "source": "place-value",
+          "target": "written-arithmetic",
+          "kind": "prerequisite",
+          "label": "认出每一栏计的单位",
+          "why": "把同样大小的单位对齐，才知道怎样把一十换成十个一。"
+        },
+        {
+          "source": "subtract",
+          "target": "written-arithmetic",
+          "kind": "prerequisite",
+          "label": "用差解释退位和余数",
+          "why": "减法竖式要从每个数位取走对应的量，除法竖式也用减法留下余量。"
+        },
+        {
+          "source": "divide",
+          "target": "written-arithmetic",
+          "kind": "prerequisite",
+          "label": "把多位数逐位分组",
+          "why": "每次从当前一段中取尽整组，把余量换成更小的单位继续分。"
+        },
+        {
+          "source": "place-value",
+          "target": "decimal",
+          "kind": "prerequisite",
+          "label": "把单位继续细分",
+          "why": "小数点右边的每一位仍与左邻相差十倍。"
+        },
+        {
+          "source": "rational",
+          "target": "decimal",
+          "kind": "prerequisite",
+          "label": "跟踪等分一份后的余量",
+          "why": "余量继续十等分，便可以解释分数如何逐位写成小数。"
+        },
+        {
+          "source": "common-denominator",
+          "target": "real",
+          "kind": "prerequisite",
+          "label": "在有理刻度上取中点",
+          "why": "用分割构造实数时，两端有理刻度相加再折半得到中点；先要能相加不同分母的数。"
         }
       ]
     },
@@ -8491,9 +8652,35 @@
       "kind": "perspective",
       "label": "把同一种次序倒过来看",
       "why": "若最小反例能导出更小的反例，就与自然数的良序性矛盾；这和允许调用所有更小情形的归纳用到同一性质。"
+    },
+    {
+      "source": {
+        "view": "numbers",
+        "node": "divide"
+      },
+      "target": {
+        "view": "discrete",
+        "node": "euclidean-division"
+      },
+      "kind": "route",
+      "label": "让被除数走到零的左侧",
+      "why": "自然数中按组数余数；被除数可以为负后，仍要选一个使余数非负且小于除数的商。"
+    },
+    {
+      "source": {
+        "view": "numbers",
+        "node": "decimal"
+      },
+      "target": {
+        "view": "oly-diophantine",
+        "node": "floor-digits"
+      },
+      "kind": "route",
+      "label": "分开整数部分与不足一的余量",
+      "why": "先能读出十进小数各位的值，才可以用具体小数检查相加时为何产生一个进位。"
     }
   ],
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "olympiadReading": {
     "algebra": {
       "question": "为什么知道两组数各自的平方和，就能限制它们对应乘积的和？",
