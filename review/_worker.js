@@ -1,5 +1,46 @@
 // Cloudflare Pages Advanced Mode. Only a review deployment receives this module.
 const apiPath = '/api/annotations';
+// The dashboard packer populates this table only for lessons moved into static bundles.
+const packedLessons = {};
+const packedFolders = new Set(Object.keys(packedLessons).map(path => path.slice(0, path.lastIndexOf('/'))));
+
+async function lessonAsset(request, env) {
+  const url = new URL(request.url);
+  const canonical = url.pathname.replace(/(?:\.html|\/)$/, '');
+  const record = Object.hasOwn(packedLessons, canonical) ? packedLessons[canonical] : null;
+  if (!record) {
+    const folder = canonical.slice(0, canonical.lastIndexOf('/'));
+    if (packedFolders.has(folder) && /^[a-z0-9-]+$/.test(canonical.slice(folder.length + 1))) {
+      return new Response(null, {status: 404});
+    }
+    return env.ASSETS.fetch(request);
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
+  }
+  if (url.pathname !== canonical) {
+    url.pathname = canonical;
+    return Response.redirect(url.href, 308);
+  }
+  const [bundle, tag, length] = record;
+  const etag = '"' + tag + '"';
+  const headers = new Headers({'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'public, max-age=0, must-revalidate', ETag: etag,
+    'X-Content-Type-Options': 'nosniff'});
+  const matches = (request.headers.get('If-None-Match') || '').split(',')
+    .map(value => value.trim().replace(/^W\//, ''));
+  if (matches.includes('*') || matches.includes(etag)) return new Response(null, {status: 304, headers});
+  headers.set('Content-Length', String(length));
+  if (request.method === 'HEAD') return new Response(null, {headers});
+  const source = await env.ASSETS.fetch(new Request(new URL(bundle, url.origin)));
+  if (!source.ok || !source.headers.get('Content-Type')?.includes('application/json')) {
+    return new Response(null, {status: 503, headers: {'Cache-Control': 'no-store'}});
+  }
+  // Each deployment-owned JSON asset is capped at 512 KiB by the packer.
+  const entries = await source.json();
+  if (!Object.hasOwn(entries, canonical)) return new Response(null, {status: 503});
+  return new Response(entries[canonical], {headers});
+}
 const publicReviewOrigin = 'https://math-textbook-review.pages.dev';
 const localReviewOrigins = new Set(['http://127.0.0.1:8770', 'http://localhost:8770']);
 const pagePattern = /^(adult|kids)\/chapters\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/;
@@ -100,7 +141,7 @@ async function list(db, page, cursor) {
 
 async function hasAnchor(env, url, note) {
   const path = '/' + (note.page.startsWith('kids/') ? note.page.slice(5) : note.page);
-  const source = await env.ASSETS.fetch(new Request(new URL(path, url.origin)));
+  const source = await lessonAsset(new Request(new URL(path, url.origin)), env);
   if (source.status >= 500) throw new Error('Review page unavailable');
   if (!source.ok || !source.headers.get('Content-Type')?.includes('text/html')) return false;
   let pageFound = false, anchorFound = false;
@@ -189,7 +230,7 @@ async function handle(request, env, url, allowedOrigin) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== apiPath) return env.ASSETS.fetch(request);
+    if (url.pathname !== apiPath) return lessonAsset(request, env);
     const origin = request.headers.get('Origin');
     const local = url.origin === publicReviewOrigin && localReviewOrigins.has(origin);
     if (origin && origin !== url.origin && !local) return json({error:'请从教材审阅页访问批注。'}, 403);

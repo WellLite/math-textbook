@@ -1,4 +1,6 @@
 import json
+import re
+from hashlib import sha256
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -58,6 +60,35 @@ class PagesPackage(unittest.TestCase):
                 write('private-note.txt')
                 with self.assertRaisesRegex(ValueError, '构建目录'):
                     pages.collect(site)
+
+    def test_dashboard_bundles_keep_original_html_bytes_including_the_edition(self):
+        with TemporaryDirectory() as temporary:
+            site = Path(temporary)
+            files = set(map(Path, pages.REVIEW_SERVICE))
+            worker = pages.ROOT / 'review/_worker.js'
+            (site / '_worker.js').write_bytes(worker.read_bytes())
+            (site / '_routes.json').write_text('{"version":1,"include":["/api/annotations"],"exclude":[]}')
+            originals = {}
+            for prefix in (Path(), Path('adult')):
+                folder = prefix / 'chapters' / 'algebra'
+                (site / folder).mkdir(parents=True)
+                for i in range(6):
+                    path = folder / f'part-{i}.html'
+                    body = ('<p>正文' + str(path) + '🙂</p>').encode()
+                    (site / path).write_bytes(body)
+                    files.add(path)
+                    originals['/' + path.with_suffix('').as_posix()] = body
+            remaining, generated = pages.dashboard_assets(site, files, '', limit=6)
+            self.assertLessEqual(len(remaining) + len(generated), 6)
+            script = generated[Path('_worker.js')].decode()
+            manifest = json.loads(re.search(r'const packedLessons = (.+);', script)[1])
+            self.assertEqual(set(manifest), set(originals))
+            for key, (bundle, tag, size) in manifest.items():
+                body = originals[key]
+                self.assertEqual(json.loads(generated[Path(bundle[1:])])[key].encode(), body)
+                self.assertEqual((tag, size), (sha256(body).hexdigest()[:32], len(body)))
+            self.assertCountEqual(json.loads(generated[Path('_routes.json')])['include'],
+                                  ['/chapters/algebra/*', '/adult/chapters/algebra/*', '/api/annotations'])
 
 
 if __name__ == '__main__':

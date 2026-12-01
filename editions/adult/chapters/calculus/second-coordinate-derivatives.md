@@ -31,3 +31,5 @@ $$f(a,b)+f_xh+f_yk+\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2).$$
 例如 $f(x,y)=x^2y$，在 $(1,2)$ 取 $x=1+h,y=2+k$，直接相乘得 $2+4h+k+2h^2+2hk+h^2k$。其中 $2hk$ 恰是沿一个方向的坡度被另一个方向改变，普通的一元展开若分两次却忘了交叉项，就会少掉它。
 
 还有些恒等式可逐个方向证明。如 $\partial_i(fg)=f_i g+fg_i$，把各分量排成向量就有 $\nabla(fg)=g\nabla f+f\nabla g$，同理可得 $\nabla(f^n)=nf^{n-1}\nabla f$（例如正整数 $n$）以及 $g\ne0$ 时的商法则。再对乘积沿同一方向求导，得 $f_{ii}g+2f_ig_i+fg_{ii}$；沿各轴求和便有 $\Delta(fg)=g\Delta f+2\nabla f\cdot\nabla g+f\Delta g$。
+
+二阶偏导之和 $\Delta u$ 把各坐标方向的局部弯曲合在一起。在[热、波与稳态温度](../modeling/boundary-pdes.md)中，同样的空间算子分别与一阶时间变化、二阶时间变化和零相配。

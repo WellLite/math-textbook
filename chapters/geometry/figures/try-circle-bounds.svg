@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="205" viewBox="0 0 464 205" role="img" aria-labelledby="title desc">
+<title id="title">用正多边形夹住圆周</title><desc id="desc">内接多边形与外切多边形形状相同，圆心到边的距离分别为 h 和 r。</desc>
+<circle cx="112" cy="93" r="62" stroke="#233d34" stroke-width="2" fill="none"/>
+<polygon points="165.69,124.00 112.00,155.00 58.31,124.00 58.31,62.00 112.00,31.00 165.69,62.00" fill="none" stroke="#187966" stroke-width="2"/>
+<polygon points="183.59,93.00 147.80,155.00 76.20,155.00 40.41,93.00 76.20,31.00 147.80,31.00" fill="none" stroke="#a34c2d" stroke-width="2"/>
+<path d="M112 93L166 93" fill="none" stroke="#187966" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="112" cy="93" r="3.3" fill="#233d34"/>
+<text x="112" y="187" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">同一圆的内、外周长</text>
+<text x="338" y="187" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">两条底边的比等于两条高的比</text>
+<path d="M260 136L393.34000000000003 136" fill="none" stroke="#a34c2d" stroke-width="2"/>
+<path d="M393.34000000000003 136L393.34000000000003 59.3" fill="none" stroke="#a34c2d" stroke-width="2"/>
+<path d="M393.34000000000003 59.3L260 136" fill="none" stroke="#a34c2d" stroke-width="2"/>
+<path d="M260 136L373 136" fill="none" stroke="#187966" stroke-width="2"/>
+<path d="M373 136L373 71" fill="none" stroke="#187966" stroke-width="2"/>
+<path d="M373 71L260 136" fill="none" stroke="#187966" stroke-width="2"/>
+<text x="317" y="156" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">h</text>
+<text x="358" y="92" fill="#187966" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">s</text>
+<text x="416" y="113" fill="#a34c2d" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">rs/h</text>
+</svg>

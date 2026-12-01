@@ -261,3 +261,30 @@ window.MathTrials.mount('try-conic-axes', ui => {
   ui.range('坐标轴转角（度）', 0, 90, 0, draw, 5);
   draw(0);
 });
+
+window.MathTrials.mount('try-circle-bounds', ui => {
+  function polygon(sides, radius, offset, color) {
+    const points = [];
+    for (let i = 0; i < sides; i++) {
+      const angle = 2 * Math.PI * (i + offset) / sides;
+      points.push([138 + radius * Math.cos(angle), 112 + radius * Math.sin(angle)].join(','));
+    }
+    return '<polygon points="' + points.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.5"/>';
+  }
+  function draw(halvings) {
+    const n = 4 * 2 ** halvings, angle = Math.PI / n;
+    const inside = 2 * n * Math.sin(angle), outside = 2 * n * Math.tan(angle);
+    const text = (y, s, color) => '<text x="245" y="' + y
+      + '" fill="' + color + '" font-family="system-ui,sans-serif" font-size="15">' + s + '</text>';
+    ui.draw(polygon(n, 74 / Math.cos(angle), 0, '#a34c2d')
+      + '<circle cx="138" cy="112" r="74" fill="none" stroke="#233d34" stroke-width="2"/>'
+      + polygon(n, 74, 0.5, '#187966') + text(67, '半径取 1', '#233d34')
+      + text(99, '内周长 ' + inside.toFixed(5), '#187966')
+      + text(127, '外周长 ' + outside.toFixed(5), '#a34c2d')
+      + text(161, '相差 ' + (outside - inside).toFixed(5), '#233d34'), '0 0 405 224');
+    ui.status('每个正多边形有 ' + n + ' 条边。圆周长被夹在 '
+      + (Math.floor(inside * 1e5) / 1e5).toFixed(5) + ' 和 ' + (Math.ceil(outside * 1e5) / 1e5).toFixed(5) + ' 之间。');
+  }
+  ui.range('把每个圆心角平分几次', 0, 5, 0, draw);
+  draw(0);
+});

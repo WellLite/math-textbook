@@ -33,3 +33,5 @@ $$\det DT=3ABu(\cos^4v\sin^2v+\sin^4v\cos^2v)=3ABu\sin^2v\cos^2v.$$
 对 $a>0$，设 $I=\int_0^\infty e^{-ax^2}dx$，其收敛见[反常积分](../../../../chapters/calculus/integral-methods.md)。在边长 $R$ 的第一象限正方形上，对 $e^{-a(x^2+y^2)}$ 逐次积分，结果是 $(\int_0^R e^{-ax^2}dx)^2$。正方形夹在半径 $R$ 与 $\sqrt2 R$ 的两个四分之一圆中，函数非负，所以两侧的圆积分分别给出下界和上界。半径 $b$ 的圆积分等于
 $$\int_0^{\pi/2}\int_0^b re^{-ar^2}\,dr\,d\theta=\frac{\pi}{4a}(1-e^{-ab^2}).$$
 令 $R\to\infty$，两界都趋于 $\pi/(4a)$，所以 $I=\sqrt\pi/(2\sqrt a)$。整个过程只在有限区域换元，最后才让区域扩大。
+
+二维换元里两条小边张成的面积决定雅可比因子。再添一条独立小边，同一想法给[三维换元、柱坐标与球坐标](volume-coordinates.md)。若积分延伸到无界区域又有正负抵消，换序前应另查[绝对可积条件](../analysis/product-integral.md)。

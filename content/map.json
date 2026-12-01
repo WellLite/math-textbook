@@ -508,6 +508,46 @@
           ],
           "description": "要证明每个大于 1 的整数都可拆成素数的乘积，只知道前一个整数能拆往往帮不上忙。若当前数是合数，它的两个因子都更小，于是允许使用所有更小整数的结论就够了。等价地，若失败，取最小的反例，它的两个因子又能把它拆开。",
           "chapter": "chapters/language/strong-induction.md"
+        },
+        {
+          "id": "conditions",
+          "label": "充分条件与必要条件",
+          "level": 1,
+          "target": null,
+          "description": "用反例分别检验正向和反向，区分条件能保证什么，又必须满足什么。",
+          "chapter": "chapters/language/conditions.md"
+        },
+        {
+          "id": "orders",
+          "label": "偏序、全序与上下界",
+          "level": 1,
+          "target": null,
+          "description": "从数的大小与集合包含中抽出可比、极大、最大和最小上界。",
+          "chapter": "chapters/language/orders.md"
+        },
+        {
+          "id": "indexed-sets",
+          "label": "带指标的集合族",
+          "level": 2,
+          "target": null,
+          "description": "由一串观察记录决定哪些人至少出现过一次、哪些人每次都出现。",
+          "chapter": "chapters/language/indexed-sets.md"
+        },
+        {
+          "id": "first-order",
+          "label": "自由变元、约束变元与模型",
+          "level": 4,
+          "target": null,
+          "description": "用改名和换论域，判断字母的值由谁确定、整句话是否仍真。",
+          "chapter": "chapters/language/first-order.md"
+        },
+        {
+          "id": "natural-construction",
+          "label": "自然数的集合构造",
+          "level": 4,
+          "target": null,
+          "description": "让集合的成员记录全部前驱，在归纳集中找出只由起点和后继生成的部分。",
+          "chapter": "chapters/language/natural-construction.md"
         }
       ],
       "edges": [
@@ -594,6 +634,48 @@
           "label": "找出能用来分组的关系",
           "why": "检验哪些成对关系能把对象划成互不重叠且完整的类。",
           "kind": "prerequisite"
+        },
+        {
+          "source": "statement",
+          "target": "conditions",
+          "kind": "prerequisite",
+          "label": "充分条件与必要条件",
+          "why": "用反例分别检验正向和反向，区分条件能保证什么，又必须满足什么。"
+        },
+        {
+          "source": "sets",
+          "target": "orders",
+          "kind": "prerequisite",
+          "label": "偏序、全序与上下界",
+          "why": "从数的大小与集合包含中抽出可比、极大、最大和最小上界。"
+        },
+        {
+          "source": "quant",
+          "target": "indexed-sets",
+          "kind": "prerequisite",
+          "label": "带指标的集合族",
+          "why": "由一串观察记录决定哪些人至少出现过一次、哪些人每次都出现。"
+        },
+        {
+          "source": "formal",
+          "target": "first-order",
+          "kind": "prerequisite",
+          "label": "自由变元、约束变元与模型",
+          "why": "用改名和换论域，判断字母的值由谁确定、整句话是否仍真。"
+        },
+        {
+          "source": "axioms",
+          "target": "natural-construction",
+          "kind": "prerequisite",
+          "label": "自然数的集合构造",
+          "why": "让集合的成员记录全部前驱，在归纳集中找出只由起点和后继生成的部分。"
+        },
+        {
+          "source": "quant",
+          "target": "first-order",
+          "kind": "prerequisite",
+          "label": "把量词的作用范围圈出",
+          "why": "量词的位置决定一个变量在该位置由谁赋值。"
         }
       ]
     },
@@ -781,6 +863,30 @@
           "target": null,
           "description": "把实数直线上的数扩充为 a+bi，其中 i²=−1。加法按两个分量进行，乘法按分配律展开并用 i²=−1 化简。把 a、b 画作平面坐标后，乘以 i 会把 (a,b) 变成 (−b,a)，恰好转过一个直角。",
           "chapter": "chapters/numbers/complex.md"
+        },
+        {
+          "id": "integer-powers",
+          "label": "整数次幂与科学记数法",
+          "level": 4,
+          "target": null,
+          "description": "把两串相同因子接起来或拆开，解释正、零和负指数。",
+          "chapter": "chapters/numbers/integer-powers.md"
+        },
+        {
+          "id": "order",
+          "label": "整数与有理数的次序",
+          "level": 7,
+          "target": null,
+          "description": "先统一计量单位，再证明换成同一个分数的另一种记法不改变大小。",
+          "chapter": "chapters/numbers/order.md"
+        },
+        {
+          "id": "decimal-expansions",
+          "label": "无限小数、循环与实数",
+          "level": 8,
+          "target": null,
+          "description": "从一层层缩小的截断区间确定实数，追踪余数解释循环何时发生。",
+          "chapter": "chapters/numbers/decimal-expansions.md"
         }
       ],
       "edges": [
@@ -958,6 +1064,41 @@
           "label": "把平方的边界证明推广到幂",
           "why": "平方差变成幂差，既能估计边界附近的变化又能决定根的唯一性。",
           "kind": "prerequisite"
+        },
+        {
+          "source": "multiply",
+          "target": "integer-powers",
+          "kind": "prerequisite",
+          "label": "整数次幂与科学记数法",
+          "why": "把两串相同因子接起来或拆开，解释正、零和负指数。"
+        },
+        {
+          "source": "common-denominator",
+          "target": "order",
+          "kind": "prerequisite",
+          "label": "整数与有理数的次序",
+          "why": "先统一计量单位，再证明换成同一个分数的另一种记法不改变大小。"
+        },
+        {
+          "source": "real",
+          "target": "decimal-expansions",
+          "kind": "prerequisite",
+          "label": "无限小数、循环与实数",
+          "why": "从一层层缩小的截断区间确定实数，追踪余数解释循环何时发生。"
+        },
+        {
+          "source": "rational",
+          "target": "integer-powers",
+          "kind": "prerequisite",
+          "label": "倒退需要取倒数",
+          "why": "负整数指数要在非零有理数上取乘法逆元。"
+        },
+        {
+          "source": "decimal",
+          "target": "decimal-expansions",
+          "kind": "prerequisite",
+          "label": "追踪长除法的余数",
+          "why": "借助十进位的各个数位解释截断和无限循环。"
         }
       ]
     },
@@ -1133,6 +1274,46 @@
           "target": null,
           "description": "改变坐标轴或在截面上选尺子，可以找回焦点和准线，沿等距条件求导又能解释反射。",
           "chapter": "chapters/geometry/conic-principal-axes.md"
+        },
+        {
+          "id": "circle-measure",
+          "label": "圆周、弧长与扇形面积",
+          "level": 2,
+          "target": null,
+          "description": "用内外正多边形夹住一圈，再把面积与弧长接到同一个比例。",
+          "chapter": "chapters/geometry/circle-measure.md"
+        },
+        {
+          "id": "solid-surfaces",
+          "label": "展开图、台体与球",
+          "level": 5,
+          "target": null,
+          "description": "用展开比较表面积，用平行截面比较球与台体的体积。",
+          "chapter": "chapters/geometry/solid-surfaces.md"
+        },
+        {
+          "id": "oblique-view",
+          "label": "平行投影与空间直观图",
+          "level": 5,
+          "target": null,
+          "description": "指定投影方向后，点的三个坐标给出纸上的两个分量。",
+          "chapter": "chapters/geometry/oblique-view.md"
+        },
+        {
+          "id": "angle-composition",
+          "label": "连续转角与三角恒等式",
+          "level": 4,
+          "target": null,
+          "description": "由单位圆的两个垂直方向推出和角、倍角与半角关系。",
+          "chapter": "chapters/geometry/angle-composition.md"
+        },
+        {
+          "id": "polar-parametric",
+          "label": "参数方程与极坐标",
+          "level": 4,
+          "target": null,
+          "description": "用参数记录位置与方向，再把半径和角换回直角坐标。",
+          "chapter": "chapters/geometry/polar-parametric.md"
         }
       ],
       "edges": [
@@ -1338,6 +1519,41 @@
           "kind": "prerequisite",
           "label": "沿此推导",
           "why": "改变坐标轴或在截面上选尺子，可以找回焦点和准线，沿等距条件求导又能解释反射。"
+        },
+        {
+          "source": "measure",
+          "target": "circle-measure",
+          "kind": "prerequisite",
+          "label": "弯曲的边界怎样量",
+          "why": "用内外正多边形夹住一圈，再把面积与弧长接到同一个比例。"
+        },
+        {
+          "source": "solid-volume",
+          "target": "solid-surfaces",
+          "kind": "prerequisite",
+          "label": "同一个立体需要多少材料",
+          "why": "用展开比较表面积，用平行截面比较球与台体的体积。"
+        },
+        {
+          "source": "solid-coordinates",
+          "target": "oblique-view",
+          "kind": "prerequisite",
+          "label": "把三个方向画进纸面",
+          "why": "指定投影方向后，点的三个坐标给出纸上的两个分量。"
+        },
+        {
+          "source": "trig",
+          "target": "angle-composition",
+          "kind": "prerequisite",
+          "label": "两次转角后坐标怎样变",
+          "why": "由单位圆的两个垂直方向推出和角、倍角与半角关系。"
+        },
+        {
+          "source": "curves",
+          "target": "polar-parametric",
+          "kind": "prerequisite",
+          "label": "一条曲线怎样记录运动顺序",
+          "why": "用参数记录位置与方向，再把半径和角换回直角坐标。"
         }
       ]
     },
@@ -1536,6 +1752,62 @@
           ],
           "description": "每次加同一个 d，第 n 项就是 a₁+(n−1)d。首尾两端逐对相加，总和等于 n(a₁+aₙ)/2。若每次改乘同一个 q，把前 n 项和 S 乘上 q 再与原式相减，中间项全部抵消；q=1 时另有 S=na₁。",
           "chapter": "chapters/elementary/arith-geom-sequences.md"
+        },
+        {
+          "id": "function-properties",
+          "label": "函数的定义域、值域与性质",
+          "level": 2,
+          "target": null,
+          "description": "从一对输入推广到任意一对，检查单调、对称和上下界。",
+          "chapter": "chapters/elementary/function-properties.md"
+        },
+        {
+          "id": "function-transforms",
+          "label": "图像变换、复合与反函数",
+          "level": 3,
+          "target": null,
+          "description": "追踪同一个图上点的输入与输出，得到平移、复合和倒读的规则。",
+          "chapter": "chapters/elementary/function-transforms.md"
+        },
+        {
+          "id": "sign-charts",
+          "label": "符号表与一元不等式",
+          "level": 2,
+          "target": null,
+          "description": "把因子的零点和分母的禁点排入数轴，证明一段内只需检验一个点。",
+          "chapter": "chapters/elementary/sign-charts.md"
+        },
+        {
+          "id": "rational-expressions",
+          "label": "分式、根式方程与定义域",
+          "level": 4,
+          "target": null,
+          "description": "把代入、约分和平方的顺序拆开，区分无定义点与真正的解。",
+          "chapter": "chapters/elementary/rational-expressions.md"
+        },
+        {
+          "id": "power-functions",
+          "label": "幂函数的图像与定义域",
+          "level": 2,
+          "target": null,
+          "description": "指数固定后，逐类检查负数、零或正数能否充作底数。",
+          "chapter": "chapters/elementary/power-functions.md"
+        },
+        {
+          "id": "growth-equations",
+          "label": "指数增长、对数换底与零点",
+          "level": 3,
+          "target": null,
+          "description": "先算增长到给定门槛的时刻，再用两侧符号与连续性寻找零点。",
+          "chapter": "chapters/elementary/growth-equations.md"
+        },
+        {
+          "id": "sinusoid",
+          "label": "正弦模型的振幅、周期与相位",
+          "level": 3,
+          "target": null,
+          "description": "从相邻高峰间隔、峰与谷和峰值时刻恢复正弦模型。",
+          "chapter": "chapters/elementary/sinusoid.md"
         }
       ],
       "edges": [
@@ -1685,6 +1957,69 @@
           "kind": "route",
           "label": "从两种最简单的更新开始",
           "why": "重复相同的一步，让人同时看清初值、更新次数与通项之间的关系。"
+        },
+        {
+          "source": "func",
+          "target": "function-properties",
+          "kind": "prerequisite",
+          "label": "函数的定义域、值域与性质",
+          "why": "从一对输入推广到任意一对，检查单调、对称和上下界。"
+        },
+        {
+          "source": "function-properties",
+          "target": "function-transforms",
+          "kind": "prerequisite",
+          "label": "图像变换、复合与反函数",
+          "why": "追踪同一个图上点的输入与输出，得到平移、复合和倒读的规则。"
+        },
+        {
+          "source": "ineq",
+          "target": "sign-charts",
+          "kind": "prerequisite",
+          "label": "符号表与一元不等式",
+          "why": "把因子的零点和分母的禁点排入数轴，证明一段内只需检验一个点。"
+        },
+        {
+          "source": "factorization",
+          "target": "rational-expressions",
+          "kind": "prerequisite",
+          "label": "分式、根式方程与定义域",
+          "why": "把代入、约分和平方的顺序拆开，区分无定义点与真正的解。"
+        },
+        {
+          "source": "func",
+          "target": "power-functions",
+          "kind": "prerequisite",
+          "label": "幂函数的图像与定义域",
+          "why": "指数固定后，逐类检查负数、零或正数能否充作底数。"
+        },
+        {
+          "source": "explog",
+          "target": "growth-equations",
+          "kind": "prerequisite",
+          "label": "指数增长、对数换底与零点",
+          "why": "先算增长到给定门槛的时刻，再用两侧符号与连续性寻找零点。"
+        },
+        {
+          "source": "periodic",
+          "target": "sinusoid",
+          "kind": "prerequisite",
+          "label": "正弦模型的振幅、周期与相位",
+          "why": "从相邻高峰间隔、峰与谷和峰值时刻恢复正弦模型。"
+        },
+        {
+          "source": "quadratic-roots",
+          "target": "sign-charts",
+          "kind": "perspective",
+          "label": "把根放在数轴上",
+          "why": "解二次不等式时，实根把横轴分成符号固定的区间。"
+        },
+        {
+          "source": "function-transforms",
+          "target": "sinusoid",
+          "kind": "perspective",
+          "label": "平移与伸缩重建曲线",
+          "why": "正弦模型的相位和频率改变单位圆投影图的横向位置和尺度。"
         }
       ]
     },
@@ -1842,6 +2177,34 @@
           "target": null,
           "description": "对运动的正交基求导，能把三支基向量方向同时改变的速度写成一个叉积。",
           "chapter": "chapters/linear/moving-frames.md"
+        },
+        {
+          "id": "least-squares",
+          "label": "正交化、QR 与最小二乘",
+          "level": 5,
+          "chapter": "chapters/linear/least-squares.md",
+          "target": null
+        },
+        {
+          "id": "singular-values",
+          "label": "奇异值分解与四个基本子空间",
+          "level": 7,
+          "chapter": "chapters/linear/singular-values.md",
+          "target": null
+        },
+        {
+          "id": "canonical",
+          "label": "特征多项式与广义特征向量",
+          "level": 6,
+          "chapter": "chapters/linear/canonical.md",
+          "target": null
+        },
+        {
+          "id": "dual",
+          "label": "对偶空间、复内积与伴随",
+          "level": 5,
+          "chapter": "chapters/linear/dual.md",
+          "target": null
         }
       ],
       "edges": [
@@ -2012,6 +2375,34 @@
           "kind": "prerequisite",
           "label": "沿此推导",
           "why": "对运动的正交基求导，能把三支基向量方向同时改变的速度写成一个叉积。"
+        },
+        {
+          "source": "inner",
+          "target": "least-squares",
+          "kind": "prerequisite",
+          "label": "用垂直的余差确定最佳近似",
+          "why": "把投影推广到若干独立方向，逐个减去已有分量得到正交基。"
+        },
+        {
+          "source": "orthogonal-axes",
+          "target": "singular-values",
+          "kind": "prerequisite",
+          "label": "在输入和输出各选一组正交轴",
+          "why": "对转置乘自身作谱分解，得到各方向的伸缩倍数及零空间。"
+        },
+        {
+          "source": "operator-structure",
+          "target": "canonical",
+          "kind": "prerequisite",
+          "label": "追踪减去特征值后消失的层数",
+          "why": "特征向量不够时，核的上升链仍然记录了剪切。"
+        },
+        {
+          "source": "inner",
+          "target": "dual",
+          "kind": "prerequisite",
+          "label": "用线性读数认出转置",
+          "why": "同一数值读数可以先作用于输出，也可以拉回输入。"
         }
       ]
     },
@@ -2120,6 +2511,20 @@
           ],
           "description": "每包放 b 个物品，装满所有整包后，余下的数量一定小于 b。一般地，给定整数 a 和正整数 b，有唯一一对整数 q,r 使 a=bq+r 且 0≤r<b。例如 −1=5×(−1)+4，这个范围也让负整数有唯一余数。",
           "chapter": "chapters/discrete/euclidean-division.md"
+        },
+        {
+          "id": "growth",
+          "label": "算法增长率与分治递推",
+          "level": 3,
+          "chapter": "chapters/discrete/growth.md",
+          "target": null
+        },
+        {
+          "id": "search",
+          "label": "图的搜索、路径与偏序",
+          "level": 2,
+          "chapter": "chapters/discrete/search.md",
+          "target": null
         }
       ],
       "edges": [
@@ -2206,6 +2611,20 @@
           "kind": "prerequisite",
           "label": "用余数减小问题",
           "why": "以余数代替较大数不改变公因数，而非零余数严格变小。"
+        },
+        {
+          "source": "algorithms",
+          "target": "growth",
+          "kind": "prerequisite",
+          "label": "把正确性与运行次数分开",
+          "why": "数清每层操作及层数，可以比较输入变大后的成本。"
+        },
+        {
+          "source": "graphs",
+          "target": "search",
+          "kind": "prerequisite",
+          "label": "记住已经抵达的顶点",
+          "why": "把所有距起点同样多步的顶点放在同一层，可以读出最短步数。"
         }
       ]
     },
@@ -2324,6 +2743,38 @@
           "target": null,
           "description": "在 a 附近估计 f(x)，切线只利用函数值和一次导数。让多项式在 a 处的前 n 阶导数逐一匹配，就得到 n 阶泰勒多项式。若 f 在 a 和 x 之间的闭区间上有连续的 n+1 阶导数，且该阶导数的绝对值不超过 M，误差就不超过 M|x−a|ⁿ⁺¹/(n+1)!。",
           "chapter": "chapters/calculus/taylor.md"
+        },
+        {
+          "id": "integrability",
+          "label": "上下和与可积性",
+          "level": 4,
+          "target": null,
+          "description": "同一分割上的最高和与最低和之差可任意小时，所有取样才确定同一积分。",
+          "chapter": "chapters/calculus/integrability.md"
+        },
+        {
+          "id": "change-rates",
+          "label": "导数、图像与未定式",
+          "level": 5,
+          "target": null,
+          "description": "减去一条割线来比较两个函数的变化量，再讨论单调、凸性和比值极限。",
+          "chapter": "chapters/calculus/change-rates.md"
+        },
+        {
+          "id": "volume-coordinates",
+          "label": "三重积分与曲面通量",
+          "level": 7,
+          "target": null,
+          "description": "沿三个参数方向的局部体积决定体积元，面片的两条边决定有向面积。",
+          "chapter": "chapters/calculus/volume-coordinates.md"
+        },
+        {
+          "id": "boundary-integrals",
+          "label": "格林、斯托克斯与散度定理",
+          "level": 7,
+          "target": null,
+          "description": "在一块上用基本定理，再拼块抵消内边界；方向决定环流与通量的符号。",
+          "chapter": "chapters/calculus/boundary-integrals.md"
         }
       ],
       "edges": [
@@ -2452,6 +2903,34 @@
           "kind": "prerequisite",
           "label": "弧长、功与势函数",
           "why": "向量场在切线上的投影说明沿路径累积的是哪种变化。"
+        },
+        {
+          "source": "integral",
+          "target": "integrability",
+          "kind": "prerequisite",
+          "label": "同一分割上的最高和与最低和之差可任意小时",
+          "why": "同一分割上的最高和与最低和之差可任意小时，所有取样才确定同一积分。"
+        },
+        {
+          "source": "mean-value",
+          "target": "change-rates",
+          "kind": "prerequisite",
+          "label": "减去一条割线来比较两个函数的变化量",
+          "why": "减去一条割线来比较两个函数的变化量，再讨论单调、凸性和比值极限。"
+        },
+        {
+          "source": "region-integrals",
+          "target": "volume-coordinates",
+          "kind": "prerequisite",
+          "label": "沿三个参数方向的局部体积决定体积元",
+          "why": "沿三个参数方向的局部体积决定体积元，面片的两条边决定有向面积。"
+        },
+        {
+          "source": "vector",
+          "target": "boundary-integrals",
+          "kind": "prerequisite",
+          "label": "在一块上用基本定理",
+          "why": "在一块上用基本定理，再拼块抵消内边界；方向决定环流与通量的符号。"
         }
       ]
     },
@@ -2586,6 +3065,48 @@
           "level": 3,
           "target": null,
           "chapter": "chapters/probability/sampling.md"
+        },
+        {
+          "id": "design",
+          "label": "抽样设计与数据图",
+          "level": 1,
+          "chapter": "chapters/probability/design.md",
+          "target": null
+        },
+        {
+          "id": "estimation",
+          "label": "似然、点估计与贝叶斯更新",
+          "level": 5,
+          "chapter": "chapters/probability/estimation.md",
+          "target": null
+        },
+        {
+          "id": "testing",
+          "label": "置信区间、检验与功效",
+          "level": 5,
+          "chapter": "chapters/probability/testing.md",
+          "target": null
+        },
+        {
+          "id": "regression",
+          "label": "相关、回归与残差",
+          "level": 4,
+          "chapter": "chapters/probability/regression.md",
+          "target": null
+        },
+        {
+          "id": "markov",
+          "label": "转移矩阵、平稳分布与返达",
+          "level": 6,
+          "chapter": "chapters/probability/markov.md",
+          "target": null
+        },
+        {
+          "id": "data-studies",
+          "label": "聚类与正交试验设计",
+          "level": 2,
+          "chapter": "chapters/probability/data-studies.md",
+          "target": null
         }
       ],
       "edges": [
@@ -2728,6 +3249,48 @@
           "kind": "route",
           "label": "由累计概率产生样本",
           "why": "将CDF作阈值轴的坐标，就能从一个均匀随机数产生指定分布。"
+        },
+        {
+          "source": "descriptive-data",
+          "target": "design",
+          "kind": "prerequisite",
+          "label": "把统计量接回抽取方式",
+          "why": "每个成员被抽到的机会决定样本比例能否代表总体。"
+        },
+        {
+          "source": "inference",
+          "target": "estimation",
+          "kind": "prerequisite",
+          "label": "用已知数据比较待选参数",
+          "why": "同一个数据在不同参数下的概率提供了比较参数的尺度。"
+        },
+        {
+          "source": "inference",
+          "target": "testing",
+          "kind": "prerequisite",
+          "label": "追踪重复试验的错误率",
+          "why": "先定拒绝域，再由其概率控制一类错误并反演出置信集合。"
+        },
+        {
+          "source": "joint",
+          "target": "regression",
+          "kind": "prerequisite",
+          "label": "比较两列观测共同变化的大小",
+          "why": "把最小二乘准则写成中心化变量的乘积之和，得到斜率。"
+        },
+        {
+          "source": "process",
+          "target": "markov",
+          "kind": "prerequisite",
+          "label": "从一步条件概率拼合多步路径",
+          "why": "按中间状态分组相加，求出多步转移和长期概率。"
+        },
+        {
+          "source": "design",
+          "target": "data-studies",
+          "kind": "prerequisite",
+          "label": "区分观察分组与试验分组",
+          "why": "数据收集的安排决定哪些效应可以分开，已经取得的数据也需要明确分群准则。"
         }
       ]
     },
@@ -2806,6 +3369,34 @@
           "target": null,
           "description": "群同态 φ 把哪些元素当成同一个？φ(a)=φ(b) 恰好当 a⁻¹b 属于核 ker φ，因此相同像的元素正好填满核的一个陪集。核是正规子群，把每个陪集对应到它的像，就得到商群 G/ker φ 与像群 im φ 的同构。",
           "chapter": "chapters/structures/isomorphism.md"
+        },
+        {
+          "id": "actions",
+          "label": "群作用、稳定子与共轭",
+          "level": 4,
+          "chapter": "chapters/structures/actions.md",
+          "target": null
+        },
+        {
+          "id": "sylow",
+          "label": "从素因子寻找子群",
+          "level": 5,
+          "chapter": "chapters/structures/sylow.md",
+          "target": null
+        },
+        {
+          "id": "ideals",
+          "label": "理想、商环与唯一分解",
+          "level": 2,
+          "chapter": "chapters/structures/ideals.md",
+          "target": null
+        },
+        {
+          "id": "extensions",
+          "label": "最小多项式、扩张次数与有限域",
+          "level": 3,
+          "chapter": "chapters/structures/extensions.md",
+          "target": null
         }
       ],
       "edges": [
@@ -2899,6 +3490,34 @@
           "kind": "prerequisite",
           "label": "给每个陪集一个像",
           "why": "正规子群的陪集可以相乘，组成商群。再检查从陪集到像的对应是否良定义、是否保持乘法和是否双射。"
+        },
+        {
+          "source": "lagrange-group",
+          "target": "actions",
+          "kind": "prerequisite",
+          "label": "按把对象送到哪里分队",
+          "why": "把每种到达同一位置的动作配成一个稳定子陪集。"
+        },
+        {
+          "source": "actions",
+          "target": "sylow",
+          "kind": "prerequisite",
+          "label": "数特殊大小的轨道",
+          "why": "素数幂群的轨道大小受限制，作用可找出固定点。"
+        },
+        {
+          "source": "rings",
+          "target": "ideals",
+          "kind": "prerequisite",
+          "label": "使环的两个运算都能传到余类",
+          "why": "乘法吸收差别的条件逼出理想，再用带余除法寻找生成元。"
+        },
+        {
+          "source": "poly",
+          "target": "extensions",
+          "kind": "prerequisite",
+          "label": "把一个根作为新元素",
+          "why": "计算时只保留除以最小多项式所得的余式。"
         }
       ]
     },
@@ -3047,6 +3666,54 @@
           "level": 3,
           "target": null,
           "chapter": "chapters/analysis/hyperreal.md"
+        },
+        {
+          "id": "cauchy-integral",
+          "label": "柯西积分定理与积分公式",
+          "level": 5,
+          "target": null,
+          "description": "全纯性消去局部闭路积分，移去一个小圆后留下圆心值。",
+          "chapter": "chapters/analysis/cauchy-integral.md"
+        },
+        {
+          "id": "residues",
+          "label": "洛朗展开、奇点与留数",
+          "level": 6,
+          "target": null,
+          "description": "在环上展开内外两部分，绕闭路时只有负一次项留下。",
+          "chapter": "chapters/analysis/residues.md"
+        },
+        {
+          "id": "metric-fixed-point",
+          "label": "完备空间与压缩不动点",
+          "level": 3,
+          "target": null,
+          "description": "几何级数控制全部尾段，完备性使迭代极限属于同一空间。",
+          "chapter": "chapters/analysis/metric-fixed-point.md"
+        },
+        {
+          "id": "product-integral",
+          "label": "乘积测度与交换积分次序",
+          "level": 6,
+          "target": null,
+          "description": "从矩形、简单函数到非负极限，再检验有符号函数的绝对可积性。",
+          "chapter": "chapters/analysis/product-integral.md"
+        },
+        {
+          "id": "hilbert-fourier",
+          "label": "希尔伯特空间、投影与傅里叶逼近",
+          "level": 7,
+          "target": null,
+          "description": "垂直误差确定最优逼近，完备性与稠密性分别给出投影和级数恢复。",
+          "chapter": "chapters/analysis/hilbert-fourier.md"
+        },
+        {
+          "id": "continuation",
+          "label": "解析延拓与分支点",
+          "level": 5,
+          "target": null,
+          "chapter": "chapters/analysis/continuation.md",
+          "description": "怎样用相交的小圆接续一串幂级数？绕开同一个点的两条路为什么可能读出不同根？"
         }
       ],
       "edges": [
@@ -3196,6 +3863,48 @@
           "kind": "route",
           "label": "哪些下标可以忽略",
           "why": "以相同的大下标集合判定等价，再检查运算与大小不依赖代表。"
+        },
+        {
+          "source": "complex",
+          "target": "cauchy-integral",
+          "kind": "prerequisite",
+          "label": "全纯性消去局部闭路积分",
+          "why": "全纯性消去局部闭路积分，移去一个小圆后留下圆心值。"
+        },
+        {
+          "source": "cauchy-integral",
+          "target": "residues",
+          "kind": "prerequisite",
+          "label": "在环上展开内外两部分",
+          "why": "在环上展开内外两部分，绕闭路时只有负一次项留下。"
+        },
+        {
+          "source": "metric",
+          "target": "metric-fixed-point",
+          "kind": "prerequisite",
+          "label": "几何级数控制全部尾段",
+          "why": "几何级数控制全部尾段，完备性使迭代极限属于同一空间。"
+        },
+        {
+          "source": "lebesgue",
+          "target": "product-integral",
+          "kind": "prerequisite",
+          "label": "从矩形、简单函数到非负极限",
+          "why": "从矩形、简单函数到非负极限，再检验有符号函数的绝对可积性。"
+        },
+        {
+          "source": "functional",
+          "target": "hilbert-fourier",
+          "kind": "prerequisite",
+          "label": "垂直误差确定最优逼近",
+          "why": "垂直误差确定最优逼近，完备性与稠密性分别给出投影和级数恢复。"
+        },
+        {
+          "source": "cauchy-integral",
+          "target": "continuation",
+          "kind": "prerequisite",
+          "label": "用恒等定理确定接法",
+          "why": "在重叠处一致的全纯表达在连通小圆中的接续由恒等定理唯一确定。"
         }
       ]
     },
@@ -3290,6 +3999,22 @@
           "target": null,
           "description": "同一族纬圈可以比较加速度的切向分量和单位法向的面积变化，分别识别测地线与曲率。",
           "chapter": "chapters/spaces/torus-geodesics.md"
+        },
+        {
+          "id": "topological-constructions",
+          "label": "拓扑基、乘积与商空间",
+          "level": 3,
+          "target": null,
+          "description": "从有限坐标观察或商映射的原像导出新空间的拓扑。",
+          "chapter": "chapters/spaces/topological-constructions.md"
+        },
+        {
+          "id": "covering-lifts",
+          "label": "覆盖、提升与圆的基本群",
+          "level": 7,
+          "target": null,
+          "description": "用小弧上的局部逆反复延拓，回路终点的整数位移记录绕数。",
+          "chapter": "chapters/spaces/covering-lifts.md"
         }
       ],
       "edges": [
@@ -3376,6 +4101,20 @@
           "kind": "prerequisite",
           "label": "沿此推导",
           "why": "同一族纬圈可以比较加速度的切向分量和单位法向的面积变化，分别识别测地线与曲率。"
+        },
+        {
+          "source": "topology",
+          "target": "topological-constructions",
+          "kind": "prerequisite",
+          "label": "从有限坐标观察或商映射的原像导出新空间的拓扑。",
+          "why": "从有限坐标观察或商映射的原像导出新空间的拓扑。"
+        },
+        {
+          "source": "algtop",
+          "target": "covering-lifts",
+          "kind": "prerequisite",
+          "label": "用小弧上的局部逆反复延拓",
+          "why": "用小弧上的局部逆反复延拓，回路终点的整数位移记录绕数。"
         }
       ]
     },
@@ -3494,6 +4233,46 @@
           "target": null,
           "description": "从候选范围、误差上下界与网格步长检验计算结论。",
           "chapter": "chapters/modeling/computation-lab.md"
+        },
+        {
+          "id": "ode-systems",
+          "label": "微分方程组、平衡点与相图",
+          "level": 6,
+          "target": null,
+          "description": "状态向量满足一阶系统，矩阵指数的方向决定稳定性。",
+          "chapter": "chapters/modeling/ode-systems.md"
+        },
+        {
+          "id": "laplace",
+          "label": "拉普拉斯变换、阶跃与卷积",
+          "level": 6,
+          "target": null,
+          "description": "按衰减指数给历史加权，分部积分在变换中保留初值。",
+          "chapter": "chapters/modeling/laplace.md"
+        },
+        {
+          "id": "interpolation-quadrature",
+          "label": "插值、数值微分与求积",
+          "level": 5,
+          "target": null,
+          "description": "让局部近似通过采样点，用余项控制斜率和面积的误差。",
+          "chapter": "chapters/modeling/interpolation-quadrature.md"
+        },
+        {
+          "id": "boundary-pdes",
+          "label": "热、波与拉普拉斯边值问题",
+          "level": 7,
+          "target": null,
+          "description": "边界筛出允许频率，投影决定初值系数，能量估计给唯一性。",
+          "chapter": "chapters/modeling/boundary-pdes.md"
+        },
+        {
+          "id": "linear-programs",
+          "label": "线性规划与最优性的证据",
+          "target": null,
+          "level": 4,
+          "chapter": "chapters/modeling/linear-programs.md",
+          "description": "平移目标的等值线，找出可行域中最后相接的点，再用约束的非负组合作证。"
         }
       ],
       "edges": [
@@ -3615,6 +4394,41 @@
           "label": "用数值结果追问精度与穷尽性",
           "why": "从候选范围、误差上下界与网格步长检验计算结论。",
           "kind": "prerequisite"
+        },
+        {
+          "source": "linear-odes",
+          "target": "ode-systems",
+          "kind": "prerequisite",
+          "label": "状态向量满足一阶系统",
+          "why": "状态向量满足一阶系统，矩阵指数的方向决定稳定性。"
+        },
+        {
+          "source": "linear-odes",
+          "target": "laplace",
+          "kind": "prerequisite",
+          "label": "按衰减指数给历史加权",
+          "why": "按衰减指数给历史加权，分部积分在变换中保留初值。"
+        },
+        {
+          "source": "numerical",
+          "target": "interpolation-quadrature",
+          "kind": "prerequisite",
+          "label": "让局部近似通过采样点",
+          "why": "让局部近似通过采样点，用余项控制斜率和面积的误差。"
+        },
+        {
+          "source": "solving-pdes",
+          "target": "boundary-pdes",
+          "kind": "prerequisite",
+          "label": "边界筛出允许频率",
+          "why": "边界筛出允许频率，投影决定初值系数，能量估计给唯一性。"
+        },
+        {
+          "source": "opt",
+          "target": "linear-programs",
+          "kind": "route",
+          "label": "将约束表示为半平面",
+          "why": "当目标和约束均为线性时，可行域的边界和线性组合能给出最优证据。"
         }
       ]
     },
@@ -3930,6 +4744,22 @@
           ],
           "description": "怎样只用无刻度直尺和圆规找线段 AB 的中点？分别以 A、B 为圆心、同一大于 AB/2 的长度为半径画圆。两交点都到 A、B 等距，过它们的直线就是垂直平分线。作图理由来自两条轨迹的交会，还须检查交点存在以及能得到哪些解。",
           "chapter": "chapters/plane-geometry/ruler-compass.md"
+        },
+        {
+          "id": "triangle-existence",
+          "label": "三边构形与三角不等式",
+          "level": 1,
+          "target": null,
+          "description": "两个圆的公共点决定第三个顶点，退化位置决定严格不等式的边界。",
+          "chapter": "chapters/plane-geometry/triangle-existence.md"
+        },
+        {
+          "id": "polygon-turn",
+          "label": "多边形、外角与中位线",
+          "level": 2,
+          "target": null,
+          "description": "对角线分割、平行截线和中点能把多边形化成已知的三角形。",
+          "chapter": "chapters/plane-geometry/polygon-turn.md"
         }
       ],
       "edges": [
@@ -4156,6 +4986,20 @@
           "kind": "route",
           "label": "从共圆转到线段乘积",
           "why": "若两条割线从一点 P 穿过同一个圆，圆周角给出一对相似三角形，把同圆条件翻成两个线段乘积相等。"
+        },
+        {
+          "source": "circle",
+          "target": "triangle-existence",
+          "kind": "prerequisite",
+          "label": "什么时候真能拼成三角形",
+          "why": "两个圆的公共点决定第三个顶点，退化位置决定严格不等式的边界。"
+        },
+        {
+          "source": "triangle-angles",
+          "target": "polygon-turn",
+          "kind": "prerequisite",
+          "label": "怎样从三条边走到许多条边",
+          "why": "对角线分割、平行截线和中点能把多边形化成已知的三角形。"
         }
       ]
     },
@@ -4373,6 +5217,14 @@
             "分组估计"
           ],
           "chapter": "chapters/oly-inequalities/bound.md"
+        },
+        {
+          "id": "majorization",
+          "label": "前缀和、凸性与主序",
+          "level": 3,
+          "target": null,
+          "description": "比较超过可变门槛的总量，再将折线凸函数拆成一组门槛。",
+          "chapter": "chapters/oly-inequalities/majorization.md"
         }
       ],
       "edges": [
@@ -4494,6 +5346,13 @@
           "kind": "perspective",
           "label": "用对数把平均数比较画出来",
           "why": "对数在正实轴上凹，对其应用加权凹性并还原为乘积就得到加权均值不等式。"
+        },
+        {
+          "source": "convex",
+          "target": "majorization",
+          "kind": "prerequisite",
+          "label": "总量相同的两组数怎样比较分散程度",
+          "why": "比较超过可变门槛的总量，再将折线凸函数拆成一组门槛。"
         }
       ],
       "olympiadField": "algebra"
@@ -4747,6 +5606,14 @@
           "target": null,
           "description": "把单位根分成互为逆元的组，从和与积中读出角度关系。",
           "chapter": "chapters/oly-polynomials/roots-and-angles.md"
+        },
+        {
+          "id": "multiplicity-sign",
+          "label": "重根、判别式与符号表",
+          "level": 2,
+          "target": null,
+          "description": "用线性因子的重数判断穿轴，同时用导数和公因式检验重根。",
+          "chapter": "chapters/oly-polynomials/multiplicity-sign.md"
         }
       ],
       "edges": [
@@ -4889,6 +5756,13 @@
           "label": "沿共轭方向配对",
           "why": "把单位根分成互为逆元的组，从和与积中读出角度关系。",
           "kind": "prerequisite"
+        },
+        {
+          "source": "roots",
+          "target": "multiplicity-sign",
+          "kind": "prerequisite",
+          "label": "穿过一个根时为什么有时不变号",
+          "why": "用线性因子的重数判断穿轴，同时用导数和公因式检验重根。"
         }
       ],
       "olympiadField": "algebra"
@@ -5117,6 +5991,14 @@
             "三角恒等式"
           ],
           "chapter": "chapters/oly-functions/trig-id.md"
+        },
+        {
+          "id": "midpoint-equation",
+          "label": "中点方程与仿射函数",
+          "level": 3,
+          "target": null,
+          "description": "先去掉纵截距，用倍增把中点条件转为加性，再检查正则条件。",
+          "chapter": "chapters/oly-functions/midpoint-equation.md"
         }
       ],
       "edges": [
@@ -5224,6 +6106,13 @@
           "kind": "perspective",
           "label": "平移角变量产生另一条等式",
           "why": "在三角方程中，合适的平移会翻转符号或保留函数值，提供周期和对称的具体例子。"
+        },
+        {
+          "source": "cauchy-fe",
+          "target": "midpoint-equation",
+          "kind": "prerequisite",
+          "label": "只约束中点能确定整条直线吗",
+          "why": "先去掉纵截距，用倍增把中点条件转为加性，再检查正则条件。"
         }
       ],
       "olympiadField": "algebra"
@@ -5459,6 +6348,14 @@
             "三角形边长与面积"
           ],
           "chapter": "chapters/oly-triangle/geom-ineq.md"
+        },
+        {
+          "id": "triangle-data",
+          "label": "解三角形与两解情形",
+          "level": 1,
+          "target": null,
+          "description": "给定一边一角及另一边，作圆与射线相交，交点数决定答案数。",
+          "chapter": "chapters/oly-triangle/triangle-data.md"
         }
       ],
       "edges": [
@@ -5580,6 +6477,13 @@
           "kind": "perspective",
           "label": "先解特殊的垂直分割",
           "why": "用同一条高把一般三角形拆成直角三角形，能以投影和勾股关系推出分割线长公式。"
+        },
+        {
+          "source": "sine-cosine",
+          "target": "triangle-data",
+          "kind": "prerequisite",
+          "label": "读出角度后怎样确认没有漏解",
+          "why": "给定一边一角及另一边，作圆与射线相交，交点数决定答案数。"
         }
       ],
       "olympiadField": "geometry"
@@ -5873,6 +6777,14 @@
           "target": null,
           "description": "借极式将方向与半径分开，观察参数改变时曲线在哪里相交。",
           "chapter": "chapters/oly-circles/complex-levels.md"
+        },
+        {
+          "id": "inversion-angle",
+          "label": "反演下的距离、角与正交圆",
+          "level": 3,
+          "target": null,
+          "description": "比较变换前后的差向量得到弦长比，再用切线方向检验交角。",
+          "chapter": "chapters/oly-circles/inversion-angle.md"
         }
       ],
       "edges": [
@@ -6008,6 +6920,13 @@
           "label": "在射线上寻找全部允许的半径",
           "why": "借极式将方向与半径分开，观察参数改变时曲线在哪里相交。",
           "kind": "prerequisite"
+        },
+        {
+          "source": "inversion",
+          "target": "inversion-angle",
+          "kind": "prerequisite",
+          "label": "反演会怎样改长度和角",
+          "why": "比较变换前后的差向量得到弦长比，再用切线方向检验交角。"
         }
       ],
       "olympiadField": "geometry"
@@ -6358,6 +7277,13 @@
           ],
           "description": "把整数按除以 m 的余数分组，每组恰取一人就是完全剩余系；只在与 m 互素的类中取代表便是简化剩余系。乘以可逆数会重排这些代表所属的类，这解释了竞赛中常见的“把所有余数乘一遍”。",
           "chapter": "chapters/oly-modular/residue-system.md"
+        },
+        {
+          "id": "lifting-roots",
+          "label": "从模素数到模素数幂的根",
+          "level": 2,
+          "chapter": "chapters/oly-modular/lifting-roots.md",
+          "target": null
         }
       ],
       "edges": [
@@ -6507,6 +7433,13 @@
           "kind": "perspective",
           "label": "把整数换成余数向量",
           "why": "互素模数的每组余数恰对应大模数的一类，给出了完整剩余系的另一种写法。"
+        },
+        {
+          "source": "linear-congruence",
+          "target": "lifting-roots",
+          "kind": "prerequisite",
+          "label": "把余数多确定一位",
+          "why": "新一位只出现在线性项中，能否除以导数决定提升的数目。"
         }
       ],
       "olympiadField": "number"
@@ -6744,6 +7677,13 @@
           ],
           "description": "每一道整数方程各自有解，同一组整数能同时满足它们吗？可先参数化其中一道，再向其余各式代回；一次系统以消元和整除条件筛参数，非线性系统也可利用对称式或模障碍。",
           "chapter": "chapters/oly-diophantine/integer-systems.md"
+        },
+        {
+          "id": "two-squares",
+          "label": "两平方和与高斯整数",
+          "level": 1,
+          "chapter": "chapters/oly-diophantine/two-squares.md",
+          "target": null
         }
       ],
       "edges": [
@@ -6795,6 +7735,13 @@
           "kind": "route",
           "label": "用一组参数代回其余方程",
           "why": "第一个方程的全体解被保留在参数里，其余等式随即变成参数必须同时满足的限制。"
+        },
+        {
+          "source": "factor-pairs",
+          "target": "two-squares",
+          "kind": "prerequisite",
+          "label": "在整数对中分解平方和",
+          "why": "把平方和写成一对共轭数之积，带余除法提供最大公因子。"
         }
       ],
       "olympiadField": "number"
@@ -7143,6 +8090,13 @@
           ],
           "description": "把 n 拆成若干正整数且忽略次序，按每个部分的大小列成点阵。转置点阵便能在“至多 k 部分”和“最大部分不超过 k”之间建立双射。",
           "chapter": "chapters/oly-counting/integer-partitions.md"
+        },
+        {
+          "id": "exponential-generating",
+          "label": "带标号的对象与指数生成函数",
+          "level": 3,
+          "chapter": "chapters/oly-counting/exponential-generating.md",
+          "target": null
         }
       ],
       "edges": [
@@ -7278,6 +8232,13 @@
           "kind": "perspective",
           "label": "按每一种部件独立选数量",
           "why": "允许大小 j 的正整数出现任意次，可在乘积中用因子 1+x^j+x^(2j)+… 记录。"
+        },
+        {
+          "source": "coefficient",
+          "target": "exponential-generating",
+          "kind": "prerequisite",
+          "label": "把一组标签分给两部分",
+          "why": "用阶乘缩放系数，乘法就自动选出两组标签。"
         }
       ],
       "olympiadField": "combinatorics"
@@ -7511,6 +8472,13 @@
           ],
           "description": "相邻活动不能同时排，最少要几种时段？把每个独立集看作一个色类。团大小给色数下界，沿任意顺序贪心使用至多“最大度数加一”种颜色。",
           "chapter": "chapters/oly-graph/chromatic.md"
+        },
+        {
+          "id": "weighted-paths",
+          "label": "最短权路与最小生成树",
+          "level": 2,
+          "chapter": "chapters/oly-graph/weighted-paths.md",
+          "target": null
         }
       ],
       "edges": [
@@ -7625,6 +8593,13 @@
           "kind": "route",
           "label": "把两种颜色增加到多种",
           "why": "有奇圈就无法用两色，下一问自然是需要三色还是更多，以及如何给出上下界。"
+        },
+        {
+          "source": "trees",
+          "target": "weighted-paths",
+          "kind": "prerequisite",
+          "label": "把边的代价纳入选择",
+          "why": "一个问题累加源点距离，另一个问题比较横跨切口的边。"
         }
       ],
       "olympiadField": "combinatorics"
@@ -7922,6 +8897,13 @@
           ],
           "description": "沿路径逐步移动分界线，若左侧点数每次至多改变 1，从少于目标走到多于目标就必曾恰好达到。先处理多个点同时越线等退化情况，才能保证没有跳过目标。",
           "chapter": "chapters/oly-strategy/discrete-continuity.md"
+        },
+        {
+          "id": "dynamic",
+          "label": "动态规划与状态压缩",
+          "level": 2,
+          "chapter": "chapters/oly-strategy/dynamic.md",
+          "target": null
         }
       ],
       "edges": [
@@ -7994,6 +8976,13 @@
           "kind": "perspective",
           "label": "先选凸包上的极端点",
           "why": "在有限点集的几何极值题里，支撑线能选出满足一侧约束的候选，为上界与示例提供起点。"
+        },
+        {
+          "source": "finite-state",
+          "target": "dynamic",
+          "kind": "prerequisite",
+          "label": "把重复出现的子问题合并",
+          "why": "按依赖顺序填表，既保存最优值也能找回达到它的选择。"
         }
       ],
       "olympiadField": "combinatorics"
@@ -9581,9 +10570,204 @@
       "label": "把系数读作概率",
       "why": "幂级数的逐项性质帮助从概率生成函数中读出矩。",
       "kind": "perspective"
+    },
+    {
+      "source": {
+        "view": "numbers",
+        "node": "integer-powers"
+      },
+      "target": {
+        "view": "elementary",
+        "node": "power-functions"
+      },
+      "kind": "prerequisite",
+      "label": "先确定整数指数",
+      "why": "比较各类指数的定义域时需要知道负指数为什么要求非零底数。"
+    },
+    {
+      "source": {
+        "view": "numbers",
+        "node": "order"
+      },
+      "target": {
+        "view": "elementary",
+        "node": "ineq"
+      },
+      "kind": "prerequisite",
+      "label": "先证明次序的运算律",
+      "why": "用加减法和乘除法解不等式时，方向由差的正负决定。"
+    },
+    {
+      "source": {
+        "view": "language",
+        "node": "orders"
+      },
+      "target": {
+        "view": "analysis",
+        "node": "ordered-field"
+      },
+      "kind": "perspective",
+      "label": "比较一般的界",
+      "why": "用全序集合中的上下界来分辨实数的序与完备性。"
+    },
+    {
+      "source": {
+        "view": "language",
+        "node": "indexed-sets"
+      },
+      "target": {
+        "view": "probability",
+        "node": "event-families"
+      },
+      "kind": "prerequisite",
+      "label": "先给出指标与并交",
+      "why": "无限次观察的事件写成可数并交，每个下标代表一次观察。"
+    },
+    {
+      "source": {
+        "view": "language",
+        "node": "conditions"
+      },
+      "target": {
+        "view": "oly-triangle",
+        "node": "triangle-data"
+      },
+      "kind": "perspective",
+      "label": "判定条件是否足够",
+      "why": "有两个不同三角形满足同一组数据时，便找到了充分性的反例。"
+    },
+    {
+      "source": {
+        "view": "language",
+        "node": "natural-construction"
+      },
+      "target": {
+        "view": "numbers",
+        "node": "natural"
+      },
+      "kind": "perspective",
+      "label": "用集合实现后继",
+      "why": "同一个零和后继系统可以从公理出发，也可在集合论里构造。"
+    },
+    {
+      "source": {
+        "view": "geometry",
+        "node": "angle-composition"
+      },
+      "target": {
+        "view": "elementary",
+        "node": "sinusoid"
+      },
+      "kind": "perspective",
+      "label": "比较相位不同的波",
+      "why": "相位差也能从两角相加时坐标怎样变化来读。"
+    },
+    {
+      "source": {
+        "view": "elementary",
+        "node": "sign-charts"
+      },
+      "target": {
+        "view": "calculus",
+        "node": "change-rates"
+      },
+      "kind": "perspective",
+      "label": "按导数符号划区间",
+      "why": "在由零点和禁点分出的区间里确定导数符号，可以判断增减。"
+    },
+    {
+      "source": {
+        "view": "linear",
+        "node": "least-squares"
+      },
+      "target": {
+        "view": "probability",
+        "node": "regression"
+      },
+      "kind": "perspective",
+      "label": "从垂直投影读残差",
+      "why": "把拟合值作为投影，可从几何说明最小二乘所满足的方程。"
+    },
+    {
+      "source": {
+        "view": "structures",
+        "node": "actions"
+      },
+      "target": {
+        "view": "oly-counting",
+        "node": "burnside"
+      },
+      "kind": "perspective",
+      "label": "哪些标号只是同一物体的转动",
+      "why": "一个群作用的轨道正是这里要数的等价类；按固定点计数能求出轨道数。"
+    },
+    {
+      "source": {
+        "view": "analysis",
+        "node": "metric-fixed-point"
+      },
+      "target": {
+        "view": "modeling",
+        "node": "ode-systems"
+      },
+      "kind": "perspective",
+      "label": "从迭代到解的唯一性",
+      "why": "把微分方程改为积分方程，可用压缩估计说明短时间内的唯一解。"
+    },
+    {
+      "source": {
+        "view": "linear",
+        "node": "eigen"
+      },
+      "target": {
+        "view": "modeling",
+        "node": "ode-systems"
+      },
+      "kind": "prerequisite",
+      "label": "沿特征方向解耦",
+      "why": "线性自治方程沿特征向量的方向化为标量增长方程。"
+    },
+    {
+      "source": {
+        "view": "calculus",
+        "node": "volume-coordinates"
+      },
+      "target": {
+        "view": "modeling",
+        "node": "boundary-pdes"
+      },
+      "kind": "perspective",
+      "label": "从累积量解释通量",
+      "why": "体内总量的变化与边界上的流出量联系起来，导向扩散方程。"
+    },
+    {
+      "source": {
+        "view": "language",
+        "node": "orders"
+      },
+      "target": {
+        "view": "discrete",
+        "node": "growth"
+      },
+      "kind": "perspective",
+      "label": "增长率也能比较",
+      "why": "渐近上界给出增长快慢的一种比较，等价数量级需要双向成立。"
+    },
+    {
+      "source": {
+        "view": "spaces",
+        "node": "covering-lifts"
+      },
+      "target": {
+        "view": "analysis",
+        "node": "continuation"
+      },
+      "kind": "perspective",
+      "label": "连续选根的两层记录",
+      "why": "绕行一次交换平方根，可以看成路径在双层覆盖中的提升。"
     }
   ],
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "olympiadReading": {
     "algebra": {
       "question": "为什么知道两组数各自的平方和，就能限制它们对应乘积的和？",

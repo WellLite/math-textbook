@@ -19,7 +19,7 @@ from annotation_anchors import mark_blocks, page_attribute
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TRIAL_CHAPTERS = ('numbers', 'language', 'geometry')
+TRIAL_CHAPTERS = ('numbers', 'language', 'geometry', 'elementary')
 SITE_FILES = ('index.html', 'app.js', 'style.css', 'chapter.css', 'ocean.css',
               'ocean-layout.js', 'learning-view.css', 'learning-view.js', 'learning-graph.js', 'reader.js',
               'chapter-outline.js', 'outline-graph.css', 'math-figures.js', 'natural-axis.js', 'natural-axis.css',

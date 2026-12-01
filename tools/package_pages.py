@@ -1,5 +1,7 @@
 """Pack the built review site for the Pages dashboard, preserving legacy lesson URLs."""
 import argparse
+from collections import defaultdict
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -47,9 +49,77 @@ def collect(site):
         if (site / adult).read_bytes() == (site / path).read_bytes():
             files.remove(adult)
             rules.append(f'/{quote(adult.as_posix())} /{quote(path.as_posix())} 200')
-    if len(rules) > 2000 or len(files) + 1 > 1000:
-        raise ValueError('文件或跳转数量超出 Pages 网页上传限制')
+    if len(rules) > 2000:
+        raise ValueError('跳转数量超出 Pages 网页上传限制')
     return files, '\n'.join(rules) + '\n'
+
+
+def dashboard_assets(site, files, rules, limit=1000):
+    """Group large lesson folders only when the dashboard entry count requires it."""
+    generated = {Path('_redirects'): rules.encode()}
+    remaining = set(files)
+    if len(remaining) + len(generated) <= limit:
+        return remaining, generated
+    if Path('_worker.js') not in remaining:
+        raise ValueError('普通静态站超出仪表板文件限制，请使用命令行上传构建目录')
+
+    # Entire folders move as a unit, so old .html bookmarks and clean paths
+    # both go through the same route. Figures and other assets stay static.
+    groups = defaultdict(list)
+    for path in sorted(files):
+        parts = path.parts[1:] if path.parts[:1] == ('adult',) else path.parts
+        if (len(parts) == 3 and parts[0] == 'chapters' and parts[1] != '_topics'
+                and path.suffix == '.html'):
+            groups[path.parent].append(path)
+    manifest = {}
+    routes = json.loads((site / '_routes.json').read_text())
+    for folder, paths in sorted(groups.items(), key=lambda item: (-len(item[1]), str(item[0]))):
+        if len(paths) < 2:
+            break
+        routing = '/' + quote(folder.as_posix()) + '/*'
+        routes['include'].append(routing)
+        if (site / folder / 'figures').is_dir():
+            routes['exclude'].append(routing[:-1] + 'figures/*')
+        entries = {}
+        used = 2
+
+        def flush():
+            data = ('{' + ','.join(entries.values()) + '}').encode()
+            digest = sha256(data).hexdigest()[:24]
+            asset = Path('lesson-bundles') / (digest + '.json')
+            generated[asset] = data
+            for key in entries:
+                manifest[key][0] = '/' + asset.as_posix()
+            entries.clear()
+
+        for path in paths:
+            key = '/' + quote(path.with_suffix('').as_posix())
+            raw = (site / path).read_bytes()
+            item = json.dumps(key) + ':' + json.dumps(raw.decode('utf-8'), ensure_ascii=False)
+            size = len(item.encode())
+            if size + 2 > 512 * 1024:
+                raise ValueError(f'单页超过审阅包分片上限：{path}')
+            if entries and used + size + 1 > 512 * 1024:
+                flush()
+                used = 2
+            used += size + bool(entries)
+            manifest[key] = [None, sha256(raw).hexdigest()[:32], len(raw)]
+            entries[key] = item
+            remaining.remove(path)
+        flush()
+        if len(remaining) + len(generated) <= limit:
+            break
+    if len(remaining) + len(generated) > limit or len(routes['include']) + len(routes['exclude']) > 100:
+        raise ValueError('文件或路由数量超出 Pages 网页上传限制')
+    marker = 'const packedLessons = {};'
+    worker = (site / '_worker.js').read_text()
+    if worker.count(marker) != 1:
+        raise ValueError('审阅 Worker 与打包器版本不一致，请重新构建')
+    script = worker.replace(marker, 'const packedLessons = ' + json.dumps(manifest, separators=(',', ':')) + ';')
+    for path, data in [('_worker.js', script), ('_routes.json', json.dumps(routes))]:
+        remaining.remove(Path(path))
+        generated[Path(path)] = data.encode()
+    return remaining, generated
 
 
 def main():
@@ -58,6 +128,7 @@ def main():
     parser.add_argument('zip', type=Path, nargs='?', help='省略时仅核对')
     args = parser.parse_args()
     files, rules = collect(args.site)
+    files, generated = dashboard_assets(args.site, files, rules)
     if args.zip:
         with NamedTemporaryFile(dir=args.zip.parent, suffix='.zip', delete=False) as tmp:
             staging = Path(tmp.name)
@@ -65,7 +136,8 @@ def main():
             with ZipFile(staging, 'w', ZIP_DEFLATED) as archive:
                 for path in sorted(files):
                     archive.write(args.site / path, path.as_posix())
-                archive.writestr('_redirects', rules)
+                for path, data in sorted(generated.items()):
+                    archive.writestr(path.as_posix(), data)
             with ZipFile(staging) as archive:
                 if archive.testzip() is not None:
                     raise ValueError('压缩包校验失败')
@@ -74,7 +146,7 @@ def main():
             staging.unlink(missing_ok=True)
     redirects = sum(rule.endswith(' 301') for rule in rules.splitlines())
     rewrites = sum(rule.endswith(' 200') for rule in rules.splitlines())
-    print(f'{len(files)+1} 个公开文件（{redirects} 条旧书签跳转，{rewrites} 条共用资源路径）')
+    print(f'{len(files)+len(generated)} 个公开文件（{redirects} 条旧书签跳转，{rewrites} 条共用资源路径）')
 
 
 if __name__ == '__main__':

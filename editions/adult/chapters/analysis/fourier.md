@@ -11,3 +11,11 @@ $$c_k=\frac1{2\pi}\int_0^{2\pi} f(t)e^{-ikt}\,dt,\qquad k\in\mathbb Z.$$
 有限个系数还解决了一个最小误差问题。把频率限制在 $|k|\le N$，先按上式取系数组成 $S_N$。按公式逐项检查，余差 $f-S_N$ 与每一个允许频率都正交，也就与它们的任意组合正交。若 $f$ 的绝对值平方可积，另选同范围的任意组合 $P$，将 $f-P=(f-S_N)+(S_N-P)$ 的绝对值平方积分，混合项因正交而消失，得到
 $$\int |f-P|^2=\int|f-S_N|^2+\int|S_N-P|^2,$$
 三处均对一个周期积分。第二项非负，故 $S_N$ 是这次截取下的最小平方误差选择。这正是把有限个振动看作一组方向、把[正交投影](../linear/inner.md)搬到函数空间。
+
+## 只有一次的脉冲，该与哪些频率比较？
+
+周期为 $L$ 的信号容许频率 $2\pi k/L$；令记录间隔越长，相邻频率的差 $\Delta\xi=2\pi/L$ 越小。若 $f$ 的绝对值在整条线上可积，可以直接和任意频率的振动比较，定义**傅里叶变换** $\widehat f(\xi)=\int_{\mathbb R} f(x)e^{-ix\xi}\,dx$。周期求和前的 $1/L$ 写作 $\Delta\xi/(2\pi)$，这提示反向重建要用 $1/(2\pi)$；是否真能重建仍须证明。
+
+先对有界、连续且绝对可积的 $f$，在候选的反演式里乘 $e^{-\epsilon\xi^2}$。此时绝对收敛让[积分换序](product-integral.md)合法，所得是 $\int_{\mathbb R}f(x-y)K_\epsilon(y)\,dy$，其中 $K_\epsilon(y)=e^{-y^2/(4\epsilon)}/\sqrt{4\pi\epsilon}$。怎样知道核是这个式子？令 $J(y)=\int e^{-\epsilon\xi^2}e^{iy\xi}\,d\xi$，对 $y$ 求导再对 $\xi$ 分部积分得 $J'=-yJ/(2\epsilon)$；$J(0)=\sqrt{\pi/\epsilon}$ 由[高斯积分](../calculus/region-integrals.md)给出。于是 $K_\epsilon=J/(2\pi)$，总积分为一，任意固定 $\delta>0$ 外的核质量随 $\epsilon\downarrow0$ 趋零。近处由 $f$ 在 $x$ 的连续性控制 $f(x-y)-f(x)$，远处用 $2\sup |f|$ 乘核尾量，便知加权反演趋于 $f(x)$。若又有 $\widehat f$ 绝对可积，[支配收敛](../../../../chapters/analysis/dominated.md)允许去掉频率端的权重，得到
+$$ f(x)=\frac1{2\pi}\int_{\mathbb R}\widehat f(\xi)e^{ix\xi}\,d\xi .$$
+周期情形中，有限正交拟合怎样推成整个空间的逼近，见[希尔伯特投影与傅里叶基](hilbert-fourier.md)。

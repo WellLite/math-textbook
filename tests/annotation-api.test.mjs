@@ -14,16 +14,23 @@ const kids = 'kids/chapters/numbers/natural';
 const adult = 'adult/chapters/numbers/natural';
 const anchor = 'n-1234567890abcdef';
 
-function fixture(t) {
+function fixture(t, packed = false) {
   const pages = new Map([['/chapters/numbers/natural', kids], ['/adult/chapters/numbers/natural', adult]]);
+  const bundle = '/lesson-bundles/test.json';
+  const render = page => '<article data-note-page="' + page + '"><p data-note-anchor="' + anchor + '">原段</p></article>';
+  const manifest = Object.fromEntries(Array.from(pages, ([path, page]) =>
+    [path, [bundle, 'edition-' + page.split('/')[0], Buffer.byteLength(render(page))]]));
+  const deployed = packed ? script.replace('const packedLessons = {};', 'const packedLessons = ' + JSON.stringify(manifest) + ';') : script;
   const options = {cf: false, workers: [{
-    name: 'review', modules: true, script, compatibilityDate: '2026-05-01', d1Databases: ['ANNOTATIONS'],
+    name: 'review', modules: true, script: deployed, compatibilityDate: '2026-05-01', d1Databases: ['ANNOTATIONS'],
     serviceBindings: {ASSETS: async request => {
       const path = new URL(request.url).pathname;
+      if (path === bundle) return Response.json(Object.fromEntries(Array.from(pages, ([key, page]) => [key, render(page)])));
+      if (packed && pages.has(path)) return new Response('missing', {status: 404});
       if (path === '/lesson.css') return new Response('body{}');
       if (path === '/chapters/broken') return new Response('error', {status: 503});
       if (!pages.has(path)) return new Response('missing', {status: 404});
-      const html = '<article data-note-page="' + pages.get(path) + '"><p data-note-anchor="' + anchor + '">原段</p></article>';
+      const html = render(pages.get(path));
       return new Response(html, {headers: {'Content-Type':'text/html; charset=utf-8'}});
     }}
   }]};
@@ -155,4 +162,26 @@ test('the write limit is atomic, leaves no addresses in storage, and permits ide
   assert(limits.results.every(row => /^[a-f0-9]{64}$/.test(row.actor) && row.hits <= 24));
   const saved = (await (await get()).json()).annotations.length;
   assert.equal(saved, responses.filter(response => response.status === 201).length + 1);
+});
+
+test('dashboard lesson bundles serve old bookmarks, revalidation, heads and annotation anchors', async t => {
+  const {mf, post, get} = fixture(t, true);
+  for (const page of [kids, adult]) {
+    const url = origin + '/' + page.replace(/^kids\//, '');
+    const redirect = await mf.dispatchFetch(url + '.html?from=map', {redirect:'manual'});
+    assert.equal(redirect.status, 308);
+    assert.equal(redirect.headers.get('location'), url + '?from=map');
+    const body = await mf.dispatchFetch(url, {headers:{'Accept-Encoding': 'identity'}});
+    const tag = body.headers.get('etag');
+    const html = await body.text();
+    assert.equal(html, '<article data-note-page="' + page + '"><p data-note-anchor="' + anchor + '">原段</p></article>');
+    const head = await mf.dispatchFetch(url, {method:'HEAD'});
+    assert.equal(head.headers.get('etag'), tag);
+    assert.equal(await head.text(), '');
+    assert.equal((await mf.dispatchFetch(url, {headers:{'If-None-Match': 'W/' + tag}})).status, 304);
+    assert.equal((await post(note({page}))).status, 201);
+    assert.equal((await post(note({page, anchor:'n-0123456789abcdef'}))).status, 404);
+    assert.equal((await (await get(page)).json()).annotations.length, 1);
+  }
+  assert.equal((await mf.dispatchFetch(origin + '/chapters/numbers/missing.html')).status, 404);
 });
