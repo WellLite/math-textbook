@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="272" viewBox="0 0 360 272" role="img" aria-labelledby="title desc">
+  <title id="title">沿坡面改变测量长度，再换坡</title>
+  <desc id="desc">水平走 4 米升 3 米，原坡上走 8 米升 6 米。换成缓坡后走 8 米只升 4 米。</desc>
+  <rect width="360" height="272" rx="8" fill="#f8faf7"/>
+  <g font-family="system-ui,sans-serif">
+    <line x1="34" y1="75" x2="133" y2="0.75" stroke="#91a99e" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M34 75 H70 V48 Z" fill="#d3e7dc"/>
+    <line x1="34" y1="75" x2="70" y2="75" stroke="#29483e" stroke-width="2"/>
+    <line x1="70" y1="75" x2="70" y2="48" stroke="#9a492f" stroke-width="2"/>
+    <line x1="34" y1="75" x2="70" y2="48" stroke="#176956" stroke-width="3"/>
+    <circle cx="70" cy="48" r="3" fill="#176956"/>
+    <text x="154" y="44" fill="#29483e" text-anchor="start" font-size="16">原坡，量到 4 米</text>
+    <text x="154" y="68" fill="#9a492f" text-anchor="start" font-size="16">升高 3 米 · 每米升 0.75 米</text>
+    <line x1="34" y1="166" x2="133" y2="91.75" stroke="#91a99e" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M34 166 H106 V112 Z" fill="#d3e7dc"/>
+    <line x1="34" y1="166" x2="106" y2="166" stroke="#29483e" stroke-width="2"/>
+    <line x1="106" y1="166" x2="106" y2="112" stroke="#9a492f" stroke-width="2"/>
+    <line x1="34" y1="166" x2="106" y2="112" stroke="#176956" stroke-width="3"/>
+    <circle cx="106" cy="112" r="3" fill="#176956"/>
+    <text x="154" y="135" fill="#29483e" text-anchor="start" font-size="16">原坡，量到 8 米</text>
+    <text x="154" y="159" fill="#9a492f" text-anchor="start" font-size="16">升高 6 米 · 每米升 0.75 米</text>
+    <line x1="34" y1="256" x2="133" y2="181.75" stroke="#91a99e" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M34 256 H106 V220 Z" fill="#d3e7dc"/>
+    <line x1="34" y1="256" x2="106" y2="256" stroke="#29483e" stroke-width="2"/>
+    <line x1="106" y1="256" x2="106" y2="220" stroke="#9a492f" stroke-width="2"/>
+    <line x1="34" y1="256" x2="106" y2="220" stroke="#176956" stroke-width="3"/>
+    <circle cx="106" cy="220" r="3" fill="#176956"/>
+    <text x="154" y="225" fill="#29483e" text-anchor="start" font-size="16">缓坡，量到 8 米</text>
+    <text x="154" y="249" fill="#9a492f" text-anchor="start" font-size="16">升高 4 米 · 每米升 0.5 米</text>
+  </g>
+</svg>

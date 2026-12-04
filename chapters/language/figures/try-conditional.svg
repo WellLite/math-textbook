@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="195" viewBox="0 0 328 195" role="img" aria-labelledby="title desc">
+  <title id="title">同一行记录的四种填法</title>
+  <desc id="desc">如果已核实就要有日期。只有已核实且缺日期的一行违规，另外三种填法均不违反这条规则。</desc>
+  <g font-family="system-ui, sans-serif">
+    <text x="55" y="26" fill="#29483e" font-size="16" text-anchor="middle" font-weight="650">核实栏</text>
+    <text x="164" y="26" fill="#29483e" font-size="16" text-anchor="middle" font-weight="650">日期栏</text>
+    <text x="272" y="26" fill="#29483e" font-size="16" text-anchor="middle" font-weight="650">这一行</text>
+    <rect x="8" y="37" width="312" height="33" rx="5" fill="#edf4ee"/>
+    <text x="55" y="59" fill="#29483e" font-size="17" text-anchor="middle">已核实</text>
+    <text x="164" y="59" fill="#29483e" font-size="17" text-anchor="middle">有日期</text>
+    <text x="272" y="59" fill="#176956" font-size="16" text-anchor="middle">通过</text>
+    <rect x="8" y="76" width="312" height="33" rx="5" fill="#f3dfcc"/>
+    <text x="55" y="98" fill="#29483e" font-size="17" text-anchor="middle">已核实</text>
+    <text x="164" y="98" fill="#29483e" font-size="17" text-anchor="middle">空白</text>
+    <text x="272" y="98" fill="#9a492f" font-size="16" text-anchor="middle" font-weight="650">违规</text>
+    <rect x="8" y="115" width="312" height="33" rx="5" fill="#edf4ee"/>
+    <text x="55" y="137" fill="#29483e" font-size="17" text-anchor="middle">未核实</text>
+    <text x="164" y="137" fill="#29483e" font-size="17" text-anchor="middle">有日期</text>
+    <text x="272" y="137" fill="#176956" font-size="16" text-anchor="middle">通过</text>
+    <rect x="8" y="154" width="312" height="33" rx="5" fill="#fffdf8"/>
+    <text x="55" y="176" fill="#29483e" font-size="17" text-anchor="middle">未核实</text>
+    <text x="164" y="176" fill="#29483e" font-size="17" text-anchor="middle">空白</text>
+    <text x="272" y="176" fill="#176956" font-size="16" text-anchor="middle">通过</text>
+  </g>
+</svg>

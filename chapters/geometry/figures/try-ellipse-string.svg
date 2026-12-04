@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="304" viewBox="0 0 360 304" role="img" aria-labelledby="title desc">
+  <title id="title">比较两钉相距 6 时可用的绳长</title>
+  <desc id="desc">长 5 的绳不够系住两钉，长 6 时只能沿线段移动笔尖，长 10 时可以绕成闭合曲线。</desc>
+  <rect width="360" height="304" rx="8" fill="#f8faf7"/>
+  <g font-family="system-ui,sans-serif">
+    <line x1="49" y1="55" x2="127" y2="55" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="49" y1="55" x2="114" y2="55" stroke="#176956" stroke-width="3"/>
+    <circle cx="114" cy="55" r="3" fill="#176956"/>
+    <text x="169" y="45" fill="#29483e" text-anchor="start" font-size="16">绳长 5</text>
+    <text x="169" y="67" fill="#9a492f" text-anchor="start" font-size="16">差 1 才够到右钉</text>
+    <circle cx="49" cy="55" r="3" fill="#29483e"/>
+    <circle cx="127" cy="55" r="3" fill="#29483e"/>
+    <line x1="49" y1="114" x2="127" y2="114" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="49" y1="114" x2="88" y2="114" stroke="#176956" stroke-width="3"/>
+    <line x1="88" y1="114" x2="127" y2="114" stroke="#9a492f" stroke-width="3"/>
+    <circle cx="88" cy="114" r="3" fill="#176956"/>
+    <text x="88" y="105" fill="#176956" text-anchor="middle" font-size="16">P</text>
+    <text x="169" y="104" fill="#29483e" text-anchor="start" font-size="16">绳长 6</text>
+    <text x="169" y="126" fill="#9a492f" text-anchor="start" font-size="16">两段在同一直线上</text>
+    <circle cx="49" cy="114" r="3" fill="#29483e"/>
+    <circle cx="127" cy="114" r="3" fill="#29483e"/>
+    <line x1="49" y1="235" x2="127" y2="235" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <ellipse cx="88" cy="235" rx="65" ry="52" fill="none" stroke="#91a99e" stroke-width="1.6"/>
+    <line x1="49" y1="235" x2="114" y2="187.341" stroke="#176956" stroke-width="3"/>
+    <line x1="114" y1="187.341" x2="127" y2="235" stroke="#9a492f" stroke-width="3"/>
+    <circle cx="114" cy="187.341" r="3" fill="#176956"/>
+    <text x="119" y="181.341" fill="#176956" text-anchor="start" font-size="16">P</text>
+    <text x="169" y="217" fill="#29483e" text-anchor="start" font-size="16">绳长 10</text>
+    <text x="169" y="240" fill="#9a492f" text-anchor="start" font-size="16">图中两段为 6.2 和 3.8</text>
+    <circle cx="49" cy="235" r="3" fill="#29483e"/>
+    <circle cx="127" cy="235" r="3" fill="#29483e"/>
+  </g>
+</svg>

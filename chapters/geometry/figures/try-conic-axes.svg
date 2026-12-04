@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="0 0 520 260" role="img" aria-labelledby="title desc">
+<title id="title">同一条椭圆，两套坐标轴</title><desc id="desc">左图沿水平竖直的两个半径等长，右图沿对角线的两个半径不同，且为长短半轴。</desc>
+<rect width="520" height="260" fill="#fffdf8"/>
+<g fill="#cee8df" stroke="#276854" stroke-width="2">
+<ellipse cx="130" cy="125" rx="85" ry="60" transform="rotate(45 130 125)"/>
+<ellipse cx="390" cy="125" rx="85" ry="60" transform="rotate(45 390 125)"/>
+</g>
+<g stroke="#86452d" stroke-width="2" fill="none">
+<path d="M26 125h208M130 28v194"/>
+<path d="M314 201L466 49M314 49L466 201"/>
+</g>
+<g fill="#23392f" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">
+<text x="130" y="239">原坐标轴（0°）</text><text x="390" y="239">主轴（45°）</text></g>
+</svg>

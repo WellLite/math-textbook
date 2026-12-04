@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="282" viewBox="0 0 336 282" role="img" aria-labelledby="title desc">
+  <title id="title">三百零二减一百七十八的竖式</title>
+  <desc id="desc">在百、十、个三栏中，三、零、二先改写成二、十、二，再改写成二、九、十二，三行都表示三百零二。将减数一、七、八依次对齐。个位十二减八余四，十位九减七余二，百位二减一余一，结果是一百二十四。</desc>
+  <g font-family="system-ui, sans-serif" fill="#29483e">
+    <g fill="#f5f7f2">
+      <rect x="146" y="9" width="52" height="235" rx="6"/>
+      <rect x="206" y="9" width="52" height="235" rx="6"/>
+      <rect x="266" y="9" width="52" height="235" rx="6"/>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="600">
+      <text x="172" y="31">百</text><text x="232" y="31">十</text><text x="292" y="31">个</text>
+    </g>
+    <g font-size="16">
+      <text x="10" y="63">原来的数</text>
+      <text x="10" y="98">拆开一个百</text>
+      <text x="10" y="133">再拆一个十</text>
+      <text x="10" y="180">减去</text>
+      <text x="10" y="225">剩下</text>
+    </g>
+    <g font-family="system-ui, sans-serif" text-anchor="middle" font-size="24" style="font-variant-numeric:tabular-nums">
+      <text x="172" y="65">3</text><text x="232" y="65">0</text><text x="292" y="65">2</text>
+      <text x="172" y="100">2</text><text x="232" y="100">10</text><text x="292" y="100">2</text>
+      <g fill="#176956" font-weight="650">
+        <text x="172" y="135">2</text><text x="232" y="135">9</text><text x="292" y="135">12</text>
+      </g>
+      <text x="127" y="182">−</text>
+      <text x="172" y="182">1</text><text x="232" y="182">7</text><text x="292" y="182">8</text>
+      <path d="M116 192 H321" fill="none" stroke="#29483e" stroke-width="2"/>
+      <g font-weight="650">
+        <text x="172" y="227">1</text><text x="232" y="227">2</text><text x="292" y="227">4</text>
+      </g>
+    </g>
+    <text x="168" y="269" text-anchor="middle" font-size="16">前三行都表示 302；个位栏的 12 是十二个一。</text>
+  </g>
+</svg>

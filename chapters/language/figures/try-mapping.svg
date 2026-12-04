@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="216" viewBox="0 0 340 216" role="img" aria-labelledby="title desc">
+  <title id="title">同一份来源表的三种填写方式</title>
+  <desc id="desc">甲与乙同出东站始终不会妨碍查询。丙不连线时没有结果，连到西站时结果唯一，同时连到东站与西站时结果有歧义。</desc>
+  <g font-family="system-ui, sans-serif">
+    <text x="170" y="24" fill="#29483e" font-size="17" text-anchor="middle" font-weight="650">保持甲 → 东站、乙 → 东站</text>
+    <path d="M9 41 H331" fill="none" stroke="#91a99e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="30" y="66" fill="#29483e" font-size="17" text-anchor="middle" font-weight="650">丙</text>
+    <text x="115" y="66" fill="#29483e" font-size="15" text-anchor="middle">（空白）</text>
+    <text x="253" y="66" fill="#9a492f" font-size="16" text-anchor="middle">没有来源可查</text>
+    <path d="M9 104 H331" fill="none" stroke="#91a99e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="30" y="129" fill="#29483e" font-size="17" text-anchor="middle" font-weight="650">丙</text>
+    <path d="M47 123 H94 m-5 -3 5 3 -5 3" fill="none" stroke="#176956" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="119" y="129" fill="#29483e" font-size="17" text-anchor="middle">西站</text>
+    <text x="253" y="129" fill="#176956" font-size="16" text-anchor="middle">查得唯一来源</text>
+    <path d="M9 167 H331" fill="none" stroke="#91a99e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="30" y="192" fill="#29483e" font-size="17" text-anchor="middle" font-weight="650">丙</text>
+    <path d="M47 186 L94 173 m-6 -2 6 2 -4 5 M47 186 L94 199 m-4 -5 4 5 -6 2" fill="none" stroke="#176956" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="119" y="178" fill="#29483e" font-size="17" text-anchor="middle">东站</text>
+    <text x="119" y="205" fill="#29483e" font-size="17" text-anchor="middle">西站</text>
+    <text x="253" y="192" fill="#9a492f" font-size="16" text-anchor="middle">有两个候选</text>
+  </g>
+</svg>

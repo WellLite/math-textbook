@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+<title id="title">组距不同，要用面积比较人数</title>
+<desc id="desc">从零到二的矩形宽二、高零点二，所以面积零点四。从二到八的矩形宽六、高零点一，面积反而更大，为零点六。</desc>
+<rect width="640" height="300" rx="16" fill="#f8fbfb"/>
+<g font-family="system-ui,sans-serif" fill="#193a45">
+<text x="40" y="35" font-size="18">频率密度</text>
+<path d="M90 61H571 M90 141H571" stroke="#a5b9bf" stroke-dasharray="4 5"/>
+<rect x="90" y="61" width="120" height="160" fill="#74b9af" stroke="#21655f" stroke-width="2"/>
+<rect x="210" y="141" width="360" height="80" fill="#b7cfe8" stroke="#345d81" stroke-width="2"/>
+<path d="M90 48V221H591" fill="none" stroke="#193a45" stroke-width="2"/>
+<g text-anchor="middle" font-size="17"><text x="150" y="150">40%</text><text x="390" y="188">60%</text><text x="90" y="247">0</text><text x="210" y="247">2</text><text x="570" y="247">8</text></g>
+<g text-anchor="end" font-size="16"><text x="78" y="66">0.2</text><text x="78" y="147">0.1</text></g>
+<text x="580" y="275" text-anchor="end" font-size="16">观测值</text>
+</g></svg>

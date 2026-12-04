@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="250" viewBox="0 0 360 250" role="img" aria-labelledby="title desc">
+  <title id="title">平放和抬高两条异向直线</title>
+  <desc id="desc">俯视总见东西向与南北向直线的投影交叉。从正南方看，南北向直线缩成一个点，抬高后这个点离开东西向的直线。</desc>
+  <rect width="360" height="250" rx="8" fill="#f8faf7"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="90" y="27" fill="#29483e" text-anchor="middle" font-size="16">俯视</text>
+    <text x="266" y="27" fill="#29483e" text-anchor="middle" font-size="16">从正南方看</text>
+    <line x1="37" y1="88" x2="140" y2="88" stroke="#176956" stroke-width="3"/>
+    <line x1="88" y1="56" x2="88" y2="119" stroke="#9a492f" stroke-width="3" stroke-dasharray="4 3"/>
+    <circle cx="88" cy="88" r="3" fill="#29483e"/>
+    <line x1="201" y1="111" x2="334" y2="111" stroke="#176956" stroke-width="3"/>
+    <line x1="267" y1="111" x2="267" y2="111" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="267" cy="111" r="3" fill="#176956"/>
+    <circle cx="267" cy="111" r="4" fill="#9a492f"/>
+    <text x="267" y="100" fill="#9a492f" text-anchor="middle" font-size="16">高度 0</text>
+    <line x1="37" y1="207" x2="140" y2="207" stroke="#176956" stroke-width="3"/>
+    <line x1="88" y1="175" x2="88" y2="238" stroke="#9a492f" stroke-width="3" stroke-dasharray="4 3"/>
+    <circle cx="88" cy="207" r="3" fill="#29483e"/>
+    <line x1="201" y1="230" x2="334" y2="230" stroke="#176956" stroke-width="3"/>
+    <line x1="267" y1="230" x2="267" y2="186" stroke="#91a99e" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="267" cy="230" r="3" fill="#176956"/>
+    <circle cx="267" cy="186" r="4" fill="#9a492f"/>
+    <text x="267" y="175" fill="#9a492f" text-anchor="middle" font-size="16">高度 2</text>
+  </g>
+</svg>

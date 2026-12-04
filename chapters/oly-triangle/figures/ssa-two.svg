@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="246" viewBox="0 0 390 246" role="img" aria-labelledby="title desc">
+<title id="title">同一边角数据的两个三角形</title><desc id="desc">B₁ 和 B₂ 都在 A 的同一条射线上，到 C 的距离均等于圆的半径。</desc>
+<circle cx="202" cy="126" r="100" stroke="#82978d" stroke-width="2" fill="none"/>
+<path d="M63.436 206L367 206" fill="none" stroke="#233d34" stroke-width="2"/>
+<path d="M63.436 206L202 126" fill="none" stroke="#233d34" stroke-width="2"/>
+<path d="M202 126L142 206" fill="none" stroke="#a34c2d" stroke-width="2"/>
+<path d="M202 126L262 206" fill="none" stroke="#187966" stroke-width="2"/>
+<path d="M202 126L202 206" fill="none" stroke="#82978d" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="63.436" cy="206" r="3.3" fill="#233d34"/>
+<text x="63.436" y="229" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">A</text>
+<circle cx="142" cy="206" r="3.3" fill="#233d34"/>
+<text x="142" y="229" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">B₁</text>
+<circle cx="262" cy="206" r="3.3" fill="#233d34"/>
+<text x="262" y="229" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">B₂</text>
+<circle cx="202" cy="206" r="3.3" fill="#233d34"/>
+<text x="202" y="229" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">H</text>
+<circle cx="202" cy="126" r="3.3" fill="#233d34"/>
+<text x="202" y="114" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">C</text>
+<text x="171" y="163" fill="#a34c2d" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">a</text>
+<text x="236" y="163" fill="#187966" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">a</text>
+<text x="310" y="45" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">同一个 BC 半径</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="214" viewBox="0 0 470 214" role="img" aria-labelledby="title desc">
+<title id="title">圆锥和圆台的侧面展开</title><desc id="desc">将圆锥沿母线剪开成为扇形；挖去小圆锥的展开图得到环形扇面。</desc>
+<path d="M80 37L24 137" fill="none" stroke="#233d34" stroke-width="2"/>
+<path d="M80 37L136 137" fill="none" stroke="#233d34" stroke-width="2"/>
+<ellipse cx="80" cy="137" rx="56" ry="13" fill="none" stroke="#187966" stroke-width="2"/>
+<path d="M80 37L80 137" fill="none" stroke="#82978d" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M80 137L136 137" fill="none" stroke="#187966" stroke-width="2"/>
+<text x="87" y="100" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">h</text>
+<text x="120" y="85" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">ℓ</text>
+<text x="107" y="155" fill="#187966" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">r</text>
+<text x="80" y="196" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">圆锥</text>
+<path d="M225 90 L164 90 A61 61 0 0 0 286 90 Z" fill="#e3f1eb" stroke="#187966" stroke-width="2"/>
+<text x="202" y="84" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">ℓ</text>
+<text x="225" y="169" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">弧长 2πr</text>
+<text x="225" y="196" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">圆锥展开</text>
+<path d="M357 90 A27 27 0 0 0 411 90 L445 90 A61 61 0 0 1 323 90 Z" fill="#f6ebe3" stroke="#a34c2d" stroke-width="2"/>
+<path d="M384 90L357 90" fill="none" stroke="#82978d" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M384 90L411 90" fill="none" stroke="#82978d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="384" y="168" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">外弧与内弧各对一底</text>
+<text x="384" y="196" fill="#233d34" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif">圆台展开</text>
+</svg>
