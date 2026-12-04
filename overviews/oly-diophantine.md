@@ -8,6 +8,8 @@
 
 [平方和的整数分解](topic:two-squares)将一个关于两个未知整数的存在问题，转成检查每个质因数指数的判据。
 
+想查一次参数化是否找全，可从[一次不定方程](topic:linear-equation)读“任意两解之差”，从[本原勾股数组](topic:primitive-triples)读参数怎样由原解唯一取回。对[佩尔方程](topic:pell)，要分别证明正解存在、基本解的幂生成全部正解，并用[连分数判据](topic:approximation)说明顺次检查不会漏掉基本解。[两平方和定理](topic:two-squares)则把必要条件与反向构造分别证明。
+
 ## 本章定义
 
 ### [一次不定方程与整点参数](topic:linear-equation)、[整系数不定方程组](topic:integer-systems)

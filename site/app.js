@@ -1149,8 +1149,17 @@ function atlasReferences(keys, sections) {
       item.append(html('h3', {}, row.number + ' · ' + row.title), html('p', {}, row.question));
       const link = atlasTopic(row.world, row.node);
       if (link) item.append(link);
+      if (row.proofAnchor) {
+        const node = view(row.world)?.nodes.find((entry) => entry.id === row.node);
+        const page = node && chapterHref(node);
+        if (page) item.append(html('a', { href: page + '#' + encodeURIComponent(row.proofAnchor),
+          'aria-label': row.number + ' 教材完整解答' }, '教材完整解答'));
+      }
       if (row.url?.startsWith('https://'))
         item.append(html('a', { href: row.url, target: '_blank', rel: 'noopener' }, '查看原题'));
+      if (row.solutionUrl?.startsWith('https://'))
+        item.append(html('a', { href: row.solutionUrl, target: '_blank', rel: 'noopener',
+          'aria-label': row.number + ' 官方完整题解' }, '官方完整题解'));
       details.append(item);
     }
     refs.append(details);

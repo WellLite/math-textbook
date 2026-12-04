@@ -10767,7 +10767,7 @@
       "why": "绕行一次交换平方根，可以看成路径在双层覆盖中的提升。"
     }
   ],
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "olympiadReading": {
     "algebra": {
       "question": "为什么知道两组数各自的平方和，就能限制它们对应乘积的和？",
@@ -11401,6 +11401,8 @@
         "title": "取整和的整除性",
         "question": "把相邻两段的和作差，只多出一个取整项。回头看两段各自的整除条件，能从它们之间读出什么限制？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=5",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=13",
+        "proofAnchor": "proof-imo-2024-a1",
         "world": "oly-functions",
         "node": "floor"
       },
@@ -11411,6 +11413,7 @@
         "title": "非负整数分配下的最值",
         "question": "总数固定，各位置的平方项却按不同权重计价。把一份从一个位置挪到另一个位置，会不会更便宜？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=5",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=16",
         "world": "oly-inequalities",
         "node": "equality"
       },
@@ -11421,6 +11424,7 @@
         "title": "正项数列的部分和估计",
         "question": "分子与分母用同一列数作不同底数的指数。无论怎样选数，是否总有一个截断位置使该比值足够小？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=5",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=18",
         "world": "oly-inequalities",
         "node": "bound"
       },
@@ -11431,6 +11435,7 @@
         "title": "加性偏差的值域",
         "question": "不要求加法关系精确成立，而要求它每次的误差落在指定集合里。什么样的集合能恰好成为全部误差？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=5",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=21",
         "world": "oly-functions",
         "node": "cauchy-fe"
       },
@@ -11441,6 +11446,7 @@
         "title": "周期数列与非线性递推",
         "question": "递推式含相邻项的平方，又要求数列回到起点。哪些循环还满足相邻两项之差的限制？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=5",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=24",
         "world": "oly-functions",
         "node": "invariant-rec"
       },
@@ -11451,6 +11457,7 @@
         "title": "均值关系与最终周期",
         "question": "每个中间项都可由左右邻项取算术平均或几何平均得到。这两种规则的出现顺序会不会最终重复？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=5",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=27",
         "world": "oly-functions",
         "node": "iterate"
       },
@@ -11461,6 +11468,7 @@
         "title": "有理数域上的二择一函数方程",
         "question": "每对输入只需让两个等式中的一个成立；来自不同输入的选择能把对称和的取值限制到多少种？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=5",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=30",
         "world": "oly-functions",
         "node": "domain"
       },
@@ -11471,6 +11479,7 @@
         "title": "滑动窗口的极值",
         "question": "两个不同长度的窗口各有恒定的极差。要确定整条数列，需要比较这些窗口重叠时能出现的最大项和最小项。",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=6",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=35",
         "world": "oly-strategy",
         "node": "extreme"
       },
@@ -11481,6 +11490,8 @@
         "title": "排名与总分最值",
         "question": "一个同学的得分取决于他有多少次跑进某个名次。所有学生的成绩来自同一批比赛，总分最多能有多大？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=7",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=38",
+        "proofAnchor": "proof-imo-2024-c1",
         "world": "oly-strategy",
         "node": "bound-build"
       },
@@ -11491,6 +11502,7 @@
         "title": "棋盘分块与同余构造",
         "question": "一张表须同时满足多种分块尺度，每小块的和都避开一个整除条件。哪些偶数大小的表允许这种安排？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=7",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=40",
         "world": "oly-diophantine",
         "node": "residue-construction"
       },
@@ -11501,6 +11513,7 @@
         "title": "圆排列中的相邻交换",
         "question": "只准邻座交换，两两配对的人都得有一次成为邻座。最坏初始座次需要多少次交换？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=7",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=42",
         "world": "oly-counting",
         "node": "circular"
       },
@@ -11511,6 +11524,7 @@
         "title": "信息受限的必胜策略",
         "question": "障碍固定而位置未知，每碰到一次才取得一条新信息。几次尝试可以保证走到终点？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=7",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=45",
         "world": "oly-strategy",
         "node": "adversary"
       },
@@ -11521,6 +11535,7 @@
         "title": "按同余类行动的博弈",
         "question": "一步可擦去属于指定余数类的全部数字，最后擦空的人输。怎样从剩下的局面判断轮到谁有利？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=7",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=48",
         "world": "oly-strategy",
         "node": "backward-game"
       },
@@ -11531,6 +11546,7 @@
         "title": "受限操作与最小阈值",
         "question": "初始两盘等重，目标是把每颗球都换到另一盘。允许的重量差上限至少要多大，才能对所有初始分法都成功？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=8",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=52",
         "world": "oly-strategy",
         "node": "bound-build"
       },
@@ -11541,6 +11557,7 @@
         "title": "频数递推与最终周期",
         "question": "下一项来自上一项到目前为止出现的次数。数列的奇数位置或偶数位置中，是否至少有一列最终重复？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=8",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=54",
         "world": "oly-strategy",
         "node": "finite-state"
       },
@@ -11551,6 +11568,7 @@
         "title": "局部染色与全盘可达性",
         "question": "一次只能从某个方块中的唯一黑格向另外三格扩张。哪些边长可以由角上的一个黑格染满全盘？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=8",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=57",
         "world": "oly-strategy",
         "node": "construction"
       },
@@ -11561,6 +11579,8 @@
         "title": "圆上的等距点",
         "question": "两条中垂线同时规定了两组距离相等。它们的交点为什么恰好还在给定的外接圆上？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=9",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=64",
+        "proofAnchor": "proof-imo-2024-g1",
         "world": "plane-geometry",
         "node": "bisector"
       },
@@ -11571,6 +11591,7 @@
         "title": "内切圆、平行切线与补角",
         "question": "两个构造点由内切圆的平行切线给出，另外两点是边的中点。如何把它们产生的两角放在一起比较？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=9",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=67",
         "world": "oly-circles",
         "node": "directed"
       },
@@ -11581,6 +11602,7 @@
         "title": "多圆与三线共点",
         "question": "五边形里给了若干共圆、相切和等角条件。沿图跟踪这些条件，最后要让三条指定直线穿过同一点。",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=9",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=70",
         "world": "plane-geometry",
         "node": "alternate-segment"
       },
@@ -11591,6 +11613,7 @@
         "title": "过等距点的圆与平行线",
         "question": "从两腰的交点量出两对相等的距离，分别确定两个圆上的点。连接它们以后产生的新交点是否在一条指定方向的直线上？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=9",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=73",
         "world": "oly-circles",
         "node": "metric"
       },
@@ -11601,6 +11624,7 @@
         "title": "角平分线与等角射线",
         "question": "两条角平分线分别截一个圆得到四点。把四点都同 A 相连后，需要认出两对射线张开的角相等。",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=9",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=76",
         "world": "oly-triangle",
         "node": "isogonal"
       },
@@ -11611,6 +11635,7 @@
         "title": "旁心与角平分线",
         "question": "外接圆的两条切线构成一个新三角形。它的旁心为什么会落到原三角形的内角平分线上？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=9",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=80",
         "world": "oly-triangle",
         "node": "angle-bisector"
       },
@@ -11621,6 +11646,7 @@
         "title": "多圆交点与外心共线",
         "question": "角平分线和多次取圆的交点产生了一组新点。最后要检验由其中三点确定的外心是否落在给定直线上。",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=10",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=82",
         "world": "oly-circles",
         "node": "miquel"
       },
@@ -11631,6 +11657,7 @@
         "title": "共圆与共点的等价性",
         "question": "同一幅图里的四个内心是否共圆，恰好等价于三条线是否共点。两个方向都需要说明。",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=10",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=90",
         "world": "plane-geometry",
         "node": "concyclic"
       },
@@ -11641,6 +11668,8 @@
         "title": "约数与相邻整数的素性",
         "question": "先试质数幂的例子，把约数按大小排开。哪些相邻整数的素因子已经被固定，哪些需要另外检查？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=11",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=98",
+        "proofAnchor": "proof-imo-2024-n1",
         "world": "oly-modular",
         "node": "prime-factors"
       },
@@ -11651,6 +11680,7 @@
         "title": "有限集合中的整除条件",
         "question": "任取集合中两个数，都要在同一集合中找到一个数，使指定的线性组合被整除。有限性怎样约束剩余类？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=11",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=100",
         "world": "discrete",
         "node": "mod"
       },
@@ -11661,6 +11691,7 @@
         "title": "连续各项的平均数为整数",
         "question": "先把数列截成只有相邻两项的一段。积开平方时，每个素因子的指数之和需要满足什么条件？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=11",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=102",
         "world": "oly-modular",
         "node": "valuation"
       },
@@ -11671,6 +11702,7 @@
         "title": "指数数列的最大公因数",
         "question": "两个底数逐次取幂后分别再加上另一个数。它们的最大公因数能从某一项起一直相同吗？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=11",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=104",
         "world": "oly-modular",
         "node": "gcd-lcm"
       },
@@ -11681,6 +11713,7 @@
         "title": "限定素因子的分母与倒数和",
         "question": "先观察允许出现的分母。把几个分数通分后，分母有哪些素因子？这会怎样约束想要凑出的整数？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=11",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=105",
         "world": "oly-diophantine",
         "node": "unit-fractions"
       },
@@ -11691,6 +11724,7 @@
         "title": "整系数多项式的模取值",
         "question": "给定一个多项式，能否配一个二次多项式，使题中的乘积在每个整数处都躲开模 n 的零？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=11",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=108",
         "world": "oly-polynomials",
         "node": "integer-values"
       },
@@ -11701,6 +11735,7 @@
         "title": "互素性与整数函数方程",
         "question": "某个函数等式恰好在两输入互素时成立。这个双向条件允许每个函数值含哪些素因子？",
         "url": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=11",
+        "solutionUrl": "https://www.imo-official.org/assets/documents/problems/2024/IMO2024SL.pdf#page=112",
         "world": "oly-modular",
         "node": "prime-factors"
       }

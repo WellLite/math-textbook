@@ -8,6 +8,8 @@
 
 解出模一个素数的根后，[只确定下一位](topic:lifting-roots)能把同一个答案逐级延长，也能看见原来的根为何有时消失。
 
+这些小节可以按一道题中实际用到的理由连起来读。[互素消去](topic:euclid-lemma)从裴蜀等式证明何时可以约因子，[一次同余](topic:linear-congruence)再利用它数清全部解；[欧拉判别法](topic:quadratic-residue)从多项式的根数判平方，[二次互反律](topic:reciprocity)把两个这样的符号化为矩形中互补的格点数；[阶乘赋值](topic:factorial-valuation)按素数幂分层，[库默定理](topic:lucas)由这些层读出进位次数。每一处都可以回到给出理由的正文。
+
 ## 本章定义
 
 ### [唯一分解与算术基本定理](topic:prime-factors)、[素数无穷与欧几里得构造](topic:infinite-primes)

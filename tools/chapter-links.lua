@@ -124,12 +124,35 @@ local function keep_figure(figure)
   return figure, false
 end
 
+local proof_count = 0
+
+local function escape_html(text)
+  return (text:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
+end
+
+local function proof_disclosure(div)
+  if not div.classes:includes("proof") then return end
+  local title = div.attributes.title
+  if not title or not title:match("%S") or #div.content == 0 then
+    error("完整证明需要有标题和正文")
+  end
+  proof_count = proof_count + 1
+  local id = div.identifier ~= "" and div.identifier or ("proof-" .. proof_count)
+  local opening = '<details class="lesson-proof" id="' .. escape_html(id) .. '"><summary>' ..
+    escape_html(title) .. '</summary>'
+  local result = {pandoc.RawBlock("html", opening)}
+  for _, block in ipairs(div.content) do table.insert(result, block) end
+  table.insert(result, pandoc.RawBlock("html", "</details>"))
+  return result
+end
+
 local is_overview = false
 
 return {
   {Link = chapter_link, Para = split_equations, Plain = split_equations,
    Table = function(element) return scroll_block("table-scroll", element) end},
   {traverse = "topdown", Figure = keep_figure, Para = make_figure, Plain = make_figure},
+  {Div = proof_disclosure},
   {Meta = function(meta) is_overview = meta['chapter-overview'] == true end},
   {Math = function(math)
     if is_overview and math.mathtype == 'InlineMath' then

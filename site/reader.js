@@ -11,7 +11,7 @@
     function preserveSection() {
       const fragment = location.hash;
       // Chapter titles can change between editions. Share only stable reading anchors.
-      editionLink.hash = /^#(?:topic\/|world-|definitions$|demo-|olympiad)/.test(fragment) ? fragment : '';
+      editionLink.hash = /^#(?:topic\/|world-|definitions$|demo-|olympiad|proof-imo-)/.test(fragment) ? fragment : '';
     }
     preserveSection();
     window.addEventListener('hashchange', preserveSection);
@@ -177,6 +177,35 @@
     }).observe(header);
   }
 
+  const proofs = [...document.querySelectorAll('details.lesson-proof')];
+  if (proofs.length) {
+    function revealProof() {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const target = id && document.getElementById(id);
+      const proof = target && target.closest('details.lesson-proof');
+      if (proof && !proof.open) {
+        proof.open = true;
+        target.scrollIntoView({block: 'start'});
+      }
+    }
+    revealProof();
+    window.addEventListener('hashchange', revealProof);
+    let forPrint = [];
+    window.addEventListener('beforeprint', () => {
+      for (const proof of proofs) {
+        if (!proof.open) {
+          forPrint.push(proof);
+          proof.open = true;
+        }
+      }
+    });
+    window.addEventListener('afterprint', () => {
+      for (const proof of forPrint) proof.open = false;
+      forPrint = [];
+    });
+  }
+
   if (!topic) return;
   const largeType = document.getElementById('large-type');
   function setType(large) {
@@ -205,12 +234,13 @@
     const block = window.scrollY > 0 ? blocks.findIndex(b => b.getBoundingClientRect().bottom > edge) : -1;
     const bounds = blocks[block]?.getBoundingClientRect();
     const fraction = bounds?.height ? (edge - bounds.top) / bounds.height : 0;
-    save(bookmarkKey, { path, topic: topic.textContent, block, fraction });
+    save(bookmarkKey, { path, topic: topic.textContent, block, fraction, proofOpen: blocks[block]?.matches("details.lesson-proof[open]") });
   }
   if (restoring) {
     function restorePlace() {
       const block = blocks[last.block];
       if (block && Number.isFinite(last.fraction)) {
+        if (block.matches('details.lesson-proof') && last.proofOpen) block.open = true;
         const bounds = block.getBoundingClientRect();
         window.scrollTo(0, window.scrollY + bounds.top - header.getBoundingClientRect().bottom + bounds.height * last.fraction);
       }

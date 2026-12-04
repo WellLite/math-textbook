@@ -294,7 +294,7 @@ class ChapterLinks(HTMLParser):
 @lru_cache(maxsize=None)
 def render_markdown(text, *, overview=False):
     return subprocess.run(
-        ['pandoc', '--from=gfm+tex_math_dollars', '--to=html5', '--mathml', '--wrap=none',
+        ['pandoc', '--from=gfm+tex_math_dollars+fenced_divs', '--to=html5', '--mathml', '--wrap=none',
          '--fail-if-warnings', *(['--metadata=chapter-overview:true'] if overview else []),
          '--lua-filter', str(ROOT / 'tools/chapter-links.lua')],
         input=text, text=True, encoding='utf-8', stdout=subprocess.PIPE, check=True,

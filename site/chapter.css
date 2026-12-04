@@ -247,3 +247,26 @@
 .demo-picture:has([data-drag-point]) {touch-action:none}
 .demo-picture [data-drag-point] {cursor:ns-resize}
 figure[id^="demo-"] {scroll-margin-top:calc(var(--chapter-header-height, 62px) + .7rem)}
+
+.lesson-proof {
+  margin: 1.3rem 0;
+  padding: 0 clamp(.75rem, 2.5vw, 1.3rem);
+  border-left: 3px solid #81a49b;
+  border-radius: 0 .4rem .4rem 0;
+  background: #f0f4ef;
+  scroll-margin-top: calc(var(--chapter-header-height, 62px) + .75rem);
+}
+.lesson-proof > summary {
+  cursor: pointer;
+  padding: .7rem 0;
+  font: 600 .95em/1.6 var(--reading-sans);
+  color: var(--reading-teal);
+}
+.lesson-proof > summary:focus-visible {outline: 2px solid var(--reading-teal); outline-offset: 2px}
+.lesson-proof[open] {padding-bottom: .45rem}
+.lesson-proof[open] > summary {border-bottom: 1px solid var(--reading-rule)}
+@media print {
+  .lesson-proof {background: transparent; border-color: #aaa}
+  .lesson-proof > summary {break-after: avoid}
+  .lesson-proof::details-content {content-visibility: visible; display: contents}
+}

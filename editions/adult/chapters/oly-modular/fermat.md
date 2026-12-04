@@ -5,3 +5,5 @@
 一般地取 $n>1,\gcd(a,n)=1$，以 $r_1,\dots,r_{\varphi(n)}$ 列出一个简化剩余系。若 $ar_i\equiv ar_j\pmod n$，乘以 $a$ 的逆元就有 $r_i\equiv r_j\pmod n$。又因可逆类相乘仍可逆，$ar_i$ 恰好遍历原有的全部可逆类。两种方式计算整表乘积，得 $a^{\varphi(n)}\prod r_i\equiv\prod r_i\pmod n$。右边的因子全可逆，才可以全部约掉，得到欧拉定理 $a^{\varphi(n)}\equiv1$。
 
 **选可逆余数而不选全体余数，正是为了让表的乘积最后能被消去。** 素数 $p$ 的非零类全部可逆，于是 $p\nmid a$ 时 $a^{p-1}\equiv1\pmod p$，这叫费马小定理。乘回 $a$，再检查 $p\mid a$ 的情形，可得对一切整数 $a$ 都有 $a^p\equiv a\pmod p$。例如 $7^{100}$ 模 $10$ 等于 $1$；把底数改成 $2$，$2^4\equiv6$，互素条件确有作用。
+
+模 $n$ 中为何能把整表的积消去？每个 $r_i$ 有逆元 $s_i$，于是 $(\prod_i r_i)(\prod_i s_i)\equiv1\pmod n$。把同余两边同乘 $\prod_i s_i$ 即可。这个理由也说明整表若包含不可逆元素，直接约去就未必正确。
